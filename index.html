@@ -1345,9 +1345,9 @@
             <div id="view-learn" class="tab-view">
                 <div class="section-title">
                     <span>Mission Path</span>
-                    <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="pathProgress">0/24</span>
+                    <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="pathProgress">0/32</span>
                 </div>
-                <div class="section-sub">Master 24 sacred lessons across 5 spiritual tracks</div>
+                <div class="section-sub">Master 32 sacred lessons across 5 spiritual tracks</div>
                 <div class="path-wrapper" id="lessonsPathContainer"></div>
             </div>
 
@@ -1621,10 +1621,10 @@
     });
 
     // ==========================================================================
-    // CURRICULUM — 24 LESSONS (Structured for Absolute Beginners)
+    // CURRICULUM — 32 LESSONS
     // ==========================================================================
     const lessonCatalog = [
-        // TRACK 1: THE ALPHABET (1-5)
+        // TRACK 1: THE ALPHABET (1-6)
         { id: 1, track: "Track 1 • The Alphabet", title: "First Letters", sub: "Alif, Baa, Taa",
           type: "MULTIPLE_CHOICE", arabic: "ا", translit: "Alif", prompt: "Which letter is 'Alif'?",
           options: ["ا (Alif)", "ب (Baa)", "ت (Taa)", "ث (Tha)"], correctIndex: 0 },
@@ -1640,8 +1640,11 @@
         { id: 5, track: "Track 1 • The Alphabet", title: "Final Letters", sub: "Laam, Meem, Noon",
           type: "MULTIPLE_CHOICE", arabic: "م", translit: "Meem", prompt: "Which letter is 'Meem' (m sound)?",
           options: ["ل (Laam)", "م (Meem)", "ن (Noon)", "ه (Haa)"], correctIndex: 1 },
+        { id: 25, track: "Track 1 • The Alphabet", title: "Last Letters", sub: "Waw & Yaa",
+          type: "MULTIPLE_CHOICE", arabic: "و", translit: "Waw", prompt: "Which letter is 'Waw' (w sound)?",
+          options: ["ي (Yaa)", "ه (Haa)", "و (Waw)", "ن (Noon)"], correctIndex: 2 },
 
-        // TRACK 2: VOWEL MARKS (HARAKAT) (6-10)
+        // TRACK 2: VOWEL MARKS (HARAKAT) (7-11)
         { id: 6, track: "Track 2 • Vowel Marks", title: "Fatha (َ)", sub: "The 'a' sound",
           type: "MULTIPLE_CHOICE", arabic: "بَ", translit: "Ba", prompt: "What sound does Baa with a Fatha make?",
           options: ["Bi (بِ)", "Ba (بَ)", "Bu (بُ)", "B (بْ)"], correctIndex: 1 },
@@ -1657,8 +1660,11 @@
         { id: 10, track: "Track 2 • Vowel Marks", title: "Shadda (ّ)", sub: "Doubled consonant",
           type: "MULTIPLE_CHOICE", arabic: "رَبّ", translit: "Rabb", prompt: "The Shaddah on 'Rabb' indicates:",
           options: ["A doubled consonant (Rab-b)", "A long vowel", "A silent letter", "An 'i' sound"], correctIndex: 0 },
+        { id: 26, track: "Track 2 • Vowel Marks", title: "Tanwin (ً)", sub: "Double Vowel 'an'",
+          type: "MULTIPLE_CHOICE", arabic: "بٌ", translit: "Bun", prompt: "What sound does the double Damma (Tanwin) make?",
+          options: ["'a' sound", "'an' sound", "'un' sound", "Silent"], correctIndex: 2 },
 
-        // TRACK 3: JOINING & WORDS (11-15)
+        // TRACK 3: JOINING & WORDS (12-16)
         { id: 11, track: "Track 3 • Joining & Words", title: "Non-Connecting", sub: "The Rule of (ا د ذ ر ز و)",
           type: "MULTIPLE_CHOICE", arabic: "وَلَد", translit: "Walad", prompt: "Why does Waw (و) not connect to Laam (ل) in 'Walad'?",
           options: ["It is a non-connector", "It is at the end", "It has a Sukoon", "It is silent"], correctIndex: 0 },
@@ -1675,7 +1681,7 @@
           type: "MULTIPLE_CHOICE", arabic: "قَال", translit: "Qaala", prompt: "In 'Qaala' (He said), what does the Alif (ا) do?",
           options: ["Extends the 'a' sound", "Makes it silent", "Adds an 'i' sound", "Doubles the consonant"], correctIndex: 0 },
 
-        // TRACK 4: ESSENTIAL VOCAB (16-20)
+        // TRACK 4: ESSENTIAL VOCAB (17-23)
         { id: 16, track: "Track 4 • Essential Vocab", title: "Sacred Greetings", sub: "As-Salamu 'Alaykum",
           type: "MULTIPLE_CHOICE", arabic: "السَّلَامُ عَلَيْكُمْ", translit: "As-Salamu 'Alaykum", prompt: "What is the traditional response to 'As-Salamu 'Alaykum'?",
           options: ["Wa 'Alaykumu As-Salam", "Shukran Jazeelan", "Ahlan wa Sahlan", "Sabah Al-Khayr"], correctIndex: 0 },
@@ -1691,8 +1697,17 @@
         { id: 20, track: "Track 4 • Essential Vocab", title: "Introductions", sub: "My Name is...",
           type: "WORD_ORDERING", arabic: "اسْمِي طَارِق", translit: "Ismi Tariq", prompt: "Assemble 'My name is Tariq': Ismi - Tariq",
           chips: ["طَارِق", "اسْمِي"], expectedOrder: ["اسْمِي", "طَارِق"] },
+        { id: 27, track: "Track 4 • Essential Vocab", title: "Family", sub: "Father & Mother",
+          type: "MULTIPLE_CHOICE", arabic: "أُمّ", translit: "Umm", prompt: "What does 'Umm' mean?",
+          options: ["Father", "Mother", "Son", "Daughter"], correctIndex: 1 },
+        { id: 28, track: "Track 4 • Essential Vocab", title: "Numbers", sub: "1 to 3",
+          type: "MULTIPLE_CHOICE", arabic: "اثْنَان", translit: "Ithnan", prompt: "Translate 'Ithnan':",
+          options: ["One", "Two", "Three", "Four"], correctIndex: 1 },
+        { id: 29, track: "Track 4 • Essential Vocab", title: "Common Phrases", sub: "In sha Allah",
+          type: "MULTIPLE_CHOICE", arabic: "إِنْ شَاءَ اللَّه", translit: "In sha Allah", prompt: "What does 'In sha Allah' mean?",
+          options: ["God is Great", "If Allah wills", "All praise to God", "Peace be upon you"], correctIndex: 1 },
 
-        // TRACK 5: QURANIC COMPREHENSION (21-24)
+        // TRACK 5: QURANIC COMPREHENSION (24-32)
         { id: 21, track: "Track 5 • Quranic Comprehension", title: "Bismillah", sub: "Surah Al-Fatiha v1",
           type: "MULTIPLE_CHOICE", arabic: "بِسْمِ اللَّهِ", translit: "Bismillah", prompt: "Translate 'Bismillah':",
           options: ["In the name of Allah", "All praise is to Allah", "Allah is the Greatest", "I seek refuge in Allah"], correctIndex: 0 },
@@ -1704,8 +1719,20 @@
           options: ["Recite Ayah"], correctIndex: 0 },
         { id: 24, track: "Track 5 • Quranic Comprehension", title: "Surah An-Nasr", sub: "Victory of Allah",
           type: "MULTIPLE_CHOICE", arabic: "نَصْرُ اللَّهِ", translit: "Nasrullah", prompt: "Translate 'Nasrullah' in Surah An-Nasr:",
-          options: ["The Help/Victory of Allah", "The House of Allah", "The Mercy of Allah", "The Book of Allah"], correctIndex: 0 }
+          options: ["The Help/Victory of Allah", "The House of Allah", "The Mercy of Allah", "The Book of Allah"], correctIndex: 0 },
+        { id: 30, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Asr v1", sub: "Time",
+          type: "MULTIPLE_CHOICE", arabic: "وَالْعَصْرِ", translit: "Wal-Asr", prompt: "What is 'Asr' referring to in Surah Al-Asr?",
+          options: ["The Day", "The Night", "Time / Era", "The Sun"], correctIndex: 2 },
+        { id: 31, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Ikhlas v3", sub: "No Offspring",
+          type: "MULTIPLE_CHOICE", arabic: "لَمْ يَلِدْ", translit: "Lam Yalid", prompt: "Translate 'Lam Yalid' (He has never had offspring):",
+          options: ["He did not create", "He has no partner", "He did not beget", "He is not seen"], correctIndex: 2 },
+        { id: 32, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Kawthar v1", sub: "Abundance",
+          type: "MULTIPLE_CHOICE", arabic: "الْكَوْثَر", translit: "Al-Kawthar", prompt: "What is 'Al-Kawthar' in Surah Al-Kawthar?",
+          options: ["A river in Paradise", "The Day of Judgment", "The Quran", "The Prophet"], correctIndex: 0 }
     ];
+
+    // Sort lessons by ID so they appear in chronological order regardless of array order
+    lessonCatalog.sort((a, b) => a.id - b.id);
 
     // ==========================================================================
     // FLASHCARD REFERENCE DATA
@@ -1754,7 +1781,7 @@
     ];
 
     // ==========================================================================
-    // QURAN SURAH DATA
+    // QURAN SURAH DATA (12 Surahs)
     // ==========================================================================
     const quranSurahs = [
         { id: 1, name: "Al-Fatiha", nameArabic: "الفاتحة", verses: 7, meaning: "The Opening",
@@ -1793,6 +1820,74 @@
             { arabic: "مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", translit: "Min sharri al-waswasi al-khannas", trans: "From the evil of the lurking whisperer." },
             { arabic: "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ", translit: "Allathee yuwaswisu fee sudoor in-nas", trans: "Who whispers into the hearts of humankind." },
             { arabic: "مِنَ الْجِنَّةِ وَالنَّاسِ", translit: "Mina al-jinnati wan-nas", trans: "From among jinn and humankind." }
+          ]
+        },
+        { id: 5, name: "Al-Kawthar", nameArabic: "الكوثر", verses: 3, meaning: "Abundance",
+          ayahs: [
+            { arabic: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", translit: "Inna a'taynaka al-kawthar", trans: "Indeed, We have granted you ˹O Prophet˺ abundance." },
+            { arabic: "فَصَلِّ لِرَبِّكَ وَانْحَرْ", translit: "Fasalli li-Rabbika wanhar", trans: "So pray and sacrifice to your Lord ˹alone˺." },
+            { arabic: "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ", translit: "Inna shani'aka huwa al-abtar", trans: "Only the one who hates you is truly cut off ˹from any goodness˺." }
+          ]
+        },
+        { id: 6, name: "Al-Asr", nameArabic: "العصر", verses: 3, meaning: "Time",
+          ayahs: [
+            { arabic: "وَالْعَصْرِ", translit: "Wal-'asr", trans: "By the time!" },
+            { arabic: "إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", translit: "Inna al-insana lafee khusr", trans: "Surely humanity is in ˹grave˺ loss," },
+            { arabic: "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ", translit: "Illatheena amanoo wa 'amiloo as-salihati wa tawasaw bil-haqqi wa tawasaw bis-sabr", trans: "except those who have faith, do good, and urge each other to the truth, and urge each other to perseverance." }
+          ]
+        },
+        { id: 7, name: "Al-Kafirun", nameArabic: "الكافرون", verses: 6, meaning: "The Disbelievers",
+          ayahs: [
+            { arabic: "قُلْ يَا أَيُّهَا الْكَافِرُونَ", translit: "Qul ya ayyuha al-kafiroon", trans: "Say, ˹O Prophet,˺ “O you disbelievers!”" },
+            { arabic: "لَا أَعْبُدُ مَا تَعْبُدُونَ", translit: "La a'budu ma ta'budoon", trans: "I do not worship what you worship," },
+            { arabic: "وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ", translit: "Wa la antum 'abidoona ma a'bud", trans: "nor do you worship what I worship." },
+            { arabic: "وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ", translit: "Wa la ana 'abidun ma 'abadtum", trans: "I will never worship what you worship," },
+            { arabic: "وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ", translit: "Wa la antum 'abidoona ma a'bud", trans: "nor will you ever worship what I worship." },
+            { arabic: "لَكُمْ دِينُكُمْ وَلِيَ دِينِ", translit: "Lakum deenukum wa liya deen", trans: "You have your way, and I have my Way.”" }
+          ]
+        },
+        { id: 8, name: "An-Nasr", nameArabic: "النصر", verses: 3, meaning: "Divine Support",
+          ayahs: [
+            { arabic: "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ", translit: "Itha jaa'a nasrullahi wal-fath", trans: "When Allah’s help comes and the victory ˹over Mecca is achieved˺," },
+            { arabic: "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا", translit: "Wa ra'ayta an-nasa yadkhuloona fee deenillahi afwa", trans: "and you ˹O Prophet˺ see people entering Allah’s faith in multitudes," },
+            { arabic: "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا", translit: "Fasabbih bihamdi Rabbika wastaghfirhu innahu kana tawwaba", trans: "then glorify the praises of your Lord and seek His forgiveness, for certainly He is ever Accepting of Repentance." }
+          ]
+        },
+        { id: 9, name: "Al-Fil", nameArabic: "الفيل", verses: 5, meaning: "The Elephant",
+          ayahs: [
+            { arabic: "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ", translit: "Alam tara kayfa fa'ala Rabbuka bi-ashabil-feel", trans: "Have you not seen ˹O Prophet˺ how your Lord dealt with the Army of the Elephant?" },
+            { arabic: "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ", translit: "Alam yaj'al kaydahum fee tadhleel", trans: "Did He not frustrate their scheme?" },
+            { arabic: "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ", translit: "Wa arsala 'alayhim tayran ababeel", trans: "For He sent against them flocks of birds," },
+            { arabic: "تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ", translit: "Tarmeehim bi-hijaratin min sijjeel", trans: "that pelted them with stones of baked clay," },
+            { arabic: "فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ", translit: "Faja'alahum ka'asfin ma'kool", trans: "leaving them like chewed up straw." }
+          ]
+        },
+        { id: 10, name: "Quraysh", nameArabic: "قريش", verses: 4, meaning: "Quraysh",
+          ayahs: [
+            { arabic: "لِإِيلَافِ قُرَيْشٍ", translit: "Li-eelafi Quraysh", trans: "Since the Quraysh are taken under Allah’s protection," },
+            { arabic: "إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ", translit: "Eelafihim rihlata ash-shita'i was-sayf", trans: "taken under His protection in winter and summer journeys," },
+            { arabic: "فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ", translit: "Fal-ya'budoo Rabba hadhal-bayt", trans: "let them worship the Lord of this ˹Sacred˺ House." },
+            { arabic: "الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ", translit: "Allathee at'amahum min joo'in wa amanahum min khawf", trans: "Who has fed them against hunger and made them safe against fear." }
+          ]
+        },
+        { id: 11, name: "Al-Masad", nameArabic: "المسد", verses: 5, meaning: "The Palm Fiber",
+          ayahs: [
+            { arabic: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ", translit: "Tabbat yada Abi Lahabin wa tabb", trans: "May the hands of Abu Lahab perish, and he himself perish!" },
+            { arabic: "مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ", translit: "Ma aghna 'anhu maluhu wa ma kasab", trans: "Neither his wealth nor ˹worldly˺ gains will benefit him." },
+            { arabic: "سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ", translit: "Sayasla naran thata lahab", trans: "He will burn in a flaming Fire," },
+            { arabic: "وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ", translit: "Wamra'atu hammalata al-hatab", trans: "and ˹so will˺ his wife, the carrier of ˹thorny˺ kindling," },
+            { arabic: "فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ", translit: "Fee jeediha hablun min masad", trans: "around her neck will be a rope of palm-fibre." }
+          ]
+        },
+        { id: 12, name: "Al-Ma'un", nameArabic: "الماعون", verses: 7, meaning: "Small Kindnesses",
+          ayahs: [
+            { arabic: "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ", translit: "Ara'ayta allathee yukadhdhibu bid-deen", trans: "Have you seen the one who denies the ˹final˺ Judgment?" },
+            { arabic: "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ", translit: "Fathalika allathee yadu' ul-yateem", trans: "That is the one who repulses the orphan," },
+            { arabic: "وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ", translit: "Wa la yahuddu 'ala ta'am il-miskeen", trans: "and does not encourage the feeding of the poor." },
+            { arabic: "فَوَيْلٌ لِّلْمُصَلِّينَ", translit: "Fawaylun lil-musalleen", trans: "So woe to those ˹hypocrites˺ who pray" },
+            { arabic: "الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ", translit: "Allatheena hum 'an salatihim sahoon", trans: "yet are unmindful of their prayers;" },
+            { arabic: "الَّذِينَ هُمْ يُرَاءُونَ", translit: "Allatheena hum yura'oona", trans: "those who only show off," },
+            { arabic: "وَيَمْنَعُونَ الْمَاعُونَ", translit: "Wa yamna'oon al-ma'un", trans: "and refuse to give ˹even the simplest˺ aid." }
           ]
         }
     ];
@@ -2046,10 +2141,10 @@
     }
 
     function getTrackTitle(lessonId) {
-        if (lessonId <= 5) return "The Alphabet (Letters)";
-        if (lessonId <= 10) return "Vowel Marks (Harakat)";
-        if (lessonId <= 15) return "Joining & Words";
-        if (lessonId <= 20) return "Essential Vocabulary";
+        if (lessonId <= 6) return "The Alphabet (Letters)";
+        if (lessonId <= 11) return "Vowel Marks (Harakat)";
+        if (lessonId <= 16) return "Joining & Words";
+        if (lessonId <= 23) return "Essential Vocabulary";
         return "Quranic Comprehension";
     }
 
@@ -2464,7 +2559,7 @@
         
         if (currentUser.completedLessons.length === lessonCatalog.length) {
             document.getElementById('celebrationTitle').innerText = "All Missions Complete! 🎉";
-            document.getElementById('celebrationSub').innerText = "You've mastered all 24 lessons. Continue practicing to strengthen your knowledge.";
+            document.getElementById('celebrationSub').innerText = "You've mastered all 32 lessons. Continue practicing to strengthen your knowledge.";
         } else {
             document.getElementById('celebrationTitle').innerText = "Mission Complete!";
             document.getElementById('celebrationSub').innerText = "You've completed this lesson path. Return to learn more.";
@@ -2499,7 +2594,7 @@
         { id: 'first_step', name: 'First Step', icon: '🌱', check: (u) => u.completedLessons.length >= 1 },
         { id: 'five_lessons', name: 'Quick Learner', icon: '⚡', check: (u) => u.completedLessons.length >= 5 },
         { id: 'ten_lessons', name: 'Dedicated', icon: '🔥', check: (u) => u.completedLessons.length >= 10 },
-        { id: 'all_done', name: 'Master', icon: '🏆', check: (u) => u.completedLessons.length >= 24 },
+        { id: 'all_done', name: 'Master', icon: '🏆', check: (u) => u.completedLessons.length >= 32 },
         { id: 'streak_3', name: 'Consistent', icon: '📅', check: (u) => u.streak >= 3 },
         { id: 'streak_7', name: 'Weekly Warrior', icon: '🗓️', check: (u) => u.streak >= 7 },
         { id: 'xp_100', name: 'Centurion', icon: '💯', check: (u) => u.xp >= 100 },
@@ -2527,4 +2622,4 @@
     }
 </script>
 </body>
-  </html>
+    </html>
