@@ -517,7 +517,31 @@
             border-radius: 2px;
         }
 
-        /* 3. LEARN SECTION (Flashcards) */
+        /* 3. LEARN SECTION (Flashcards & Builder) */
+        .learn-toggle-bar {
+            display: flex;
+            margin: 0 16px 16px;
+            background: var(--surface-dark);
+            border-radius: 14px;
+            padding: 4px;
+            gap: 4px;
+        }
+        .learn-toggle-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .learn-toggle-btn.active {
+            background: var(--surface-card);
+            color: var(--gold-sacred);
+        }
+
         .learn-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -659,7 +683,114 @@
         }
         .speaker-btn:active { transform: scale(0.9); }
 
+        /* BUILDER (TRAINING) */
+        .builder-container {
+            padding: 0 16px 24px;
+        }
+        .builder-display {
+            background: linear-gradient(135deg, var(--surface-dark), var(--surface-card));
+            border: 1px solid var(--surface-border);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            min-height: 120px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .builder-text {
+            font-family: var(--font-arabic);
+            font-size: 48px;
+            color: var(--text-gold);
+            direction: rtl;
+            line-height: 1.4;
+            min-height: 70px;
+        }
+        .builder-meaning {
+            font-size: 14px;
+            color: var(--emerald-vibrant);
+            margin-top: 12px;
+            font-weight: 700;
+            min-height: 20px;
+        }
+        .builder-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .builder-btn {
+            background: var(--surface-card);
+            border: 1px solid var(--surface-border);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .builder-btn:active { transform: scale(0.96); }
+        .builder-btn.clear { color: var(--ruby-coral); border-color: rgba(244, 63, 94, 0.3); }
+        .builder-btn.pronounce { flex: 2; background: var(--gold-sacred); color: #081310; border: none; }
+        
+        .builder-palette-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .builder-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .builder-tile {
+            background: var(--surface-dark);
+            border: 1px solid var(--surface-border-soft);
+            border-radius: 10px;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-arabic);
+            font-size: 22px;
+            color: var(--text-gold);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .builder-tile:active { transform: scale(0.9); background: var(--surface-card); }
+        .builder-tile.vowel { font-size: 28px; color: var(--azure-info); }
+
         /* 4. QURAN BROWSER */
+        .search-bar {
+            margin: 0 16px 12px;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            background: var(--surface-dark);
+            border: 1px solid var(--surface-border-soft);
+            border-radius: 14px;
+            padding: 12px 16px 12px 40px;
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+        }
+        .search-icon {
+            position: absolute;
+            left: 12px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
         .surah-card {
             background: var(--surface-dark);
             border: 1px solid var(--surface-border-soft);
@@ -691,6 +822,31 @@
         }
         .surah-name-eng { font-size: 13px; font-weight: 700; margin-top: 2px; }
         .surah-meta { font-size: 10px; color: var(--text-muted); }
+
+        .surah-detail-header {
+            text-align: center;
+            margin-bottom: 16px;
+            padding: 16px 0;
+            background: linear-gradient(135deg, var(--surface-dark), var(--surface-card));
+            border-radius: 20px;
+            margin: 0 16px 16px;
+            border: 1px solid var(--surface-border);
+        }
+        .surah-player {
+            width: 100%;
+            margin: 12px 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .upload-status {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
 
         .ayah-detail {
             background: var(--surface-dark);
@@ -732,6 +888,7 @@
             justify-content: space-between;
             align-items: center;
         }
+        .ayah-actions { display: flex; gap: 8px; }
 
         /* 5. AI TUTOR CHAT */
         .chat-container {
@@ -1164,7 +1321,7 @@
             100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
         }
 
-        /* PROFILE */
+        /* PROFILE & SETTINGS */
         .profile-stat-grid {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
@@ -1218,6 +1375,59 @@
         .achievement-name { font-size: 10px; font-weight: 700; color: var(--text-muted); line-height: 1.2; }
         .achievement-badge.unlocked .achievement-name { color: var(--gold-sacred); }
 
+        .settings-group {
+            margin: 0 16px 16px;
+            background: var(--surface-dark);
+            border: 1px solid var(--surface-border-soft);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--surface-border-soft);
+        }
+        .setting-item:last-child { border-bottom: none; }
+        .setting-info { display: flex; flex-direction: column; }
+        .setting-title { font-size: 14px; font-weight: 700; }
+        .setting-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        
+        .toggle-switch {
+            position: relative;
+            width: 44px; height: 24px;
+            background: var(--surface-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .toggle-switch.on { background: var(--emerald-vibrant); }
+        .toggle-knob {
+            position: absolute;
+            top: 2px; left: 2px;
+            width: 20px; height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            transition: left 0.2s;
+        }
+        .toggle-switch.on .toggle-knob { left: 22px; }
+
+        .freeze-badge {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid var(--azure-info);
+            color: var(--azure-info);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+            width: fit-content;
+        }
+
         /* PWA INSTALL BANNER */
         .install-banner {
             position: fixed;
@@ -1264,6 +1474,7 @@
         @media (max-width: 360px) {
             .learn-grid { grid-template-columns: 1fr; }
             .arabic-hero-text { font-size: 44px; }
+            .builder-grid { grid-template-columns: repeat(5, 1fr); }
         }
     </style>
 </head>
@@ -1275,7 +1486,7 @@
     <div class="screen" id="screen-loading">
         <div class="symbol-alif">أ</div>
         <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin-top: 8px;">ALIF</div>
-        <div class="brand-subtitle">Engine v2.0</div>
+        <div class="brand-subtitle">Engine v4.0</div>
         <div class="loading-bar"></div>
     </div>
 
@@ -1345,33 +1556,35 @@
             <div id="view-learn" class="tab-view">
                 <div class="section-title">
                     <span>Mission Path</span>
-                    <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="pathProgress">0/32</span>
+                    <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="pathProgress">0/40</span>
                 </div>
-                <div class="section-sub">Master 32 sacred lessons across 5 spiritual tracks</div>
+                <div class="section-sub">Master 40 sacred lessons across 5 spiritual tracks</div>
                 <div class="path-wrapper" id="lessonsPathContainer"></div>
             </div>
 
-            <!-- TAB: LEARN (FLASHCARDS) -->
+            <!-- TAB: LEARN (FLASHCARDS + BUILDER) -->
             <div id="view-library" class="tab-view" style="display: none;">
                 <div class="section-title">Learn & Reference</div>
                 <div class="section-sub">Tap a deck to start memorizing. Tap cards to flip.</div>
                 
-                <div class="learn-grid" id="learnGrid">
-                    <!-- Populated by JS -->
+                <div class="learn-toggle-bar">
+                    <button class="learn-toggle-btn active" onclick="showLearnView('decks', this)">Decks</button>
+                    <button class="learn-toggle-btn" onclick="showLearnView('flashcards', this)">Flashcards</button>
+                    <button class="learn-toggle-btn" onclick="showLearnView('builder', this)">Builder</button>
+                </div>
+
+                <div id="learnDecksView">
+                    <div class="learn-grid" id="learnGrid"></div>
                 </div>
 
                 <div id="flashcardDeckContainer" style="display:none;">
-                    <div style="padding: 0 16px 8px; display:flex; justify-content:space-between; align-items:center;">
-                        <button class="btn-minimal btn-secondary" style="width:auto; padding: 8px 16px; font-size:12px;" onclick="closeFlashcards()">← Back</button>
-                        <div class="fc-counter" id="fcCounter">1 / 10</div>
-                    </div>
                     <div class="flashcard-deck-container">
                         <div class="flashcard" id="flashcard" onclick="flipFlashcard()">
                             <div class="flashcard-face flashcard-front">
                                 <div class="flashcard-type" id="fcType">Alphabet</div>
                                 <div class="flashcard-arabic" id="fcArabic">ا</div>
                                 <div class="flashcard-translit" id="fcTranslitFront">Alif</div>
-                                <button class="speaker-btn" onclick="event.stopPropagation(); speakArabic(document.getElementById('fcArabic').innerText)">
+                                <button class="speaker-btn" onclick="event.stopPropagation(); speakArabic(document.getElementById('fcArabic').innerText, 1)">
                                     <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                                 </button>
                             </div>
@@ -1379,7 +1592,7 @@
                                 <div class="flashcard-type" id="fcTypeBack">Meaning</div>
                                 <div class="flashcard-translit" id="fcTranslitBack" style="font-size: 22px;">Alif</div>
                                 <div class="flashcard-meaning" id="fcMeaning">The first letter of the Arabic alphabet.</div>
-                                <button class="speaker-btn" onclick="event.stopPropagation(); speakArabic(document.getElementById('fcArabic').innerText)">
+                                <button class="speaker-btn" onclick="event.stopPropagation(); speakArabic(document.getElementById('fcArabic').innerText, 1)">
                                     <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                                 </button>
                             </div>
@@ -1394,12 +1607,44 @@
                         </div>
                     </div>
                 </div>
+
+                <div id="builderContainer" style="display:none;" class="builder-container">
+                    <div class="builder-display">
+                        <div class="builder-text" id="builderText"></div>
+                        <div class="builder-meaning" id="builderMeaning">&nbsp;</div>
+                    </div>
+                    <div class="builder-controls">
+                        <button class="builder-btn clear" onclick="clearBuilder()">
+                            <svg class="svg-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            Clear
+                        </button>
+                        <button class="builder-btn" onclick="backspaceBuilder()">
+                            <svg class="svg-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+                        </button>
+                        <button class="builder-btn pronounce" onclick="pronounceBuilder()">
+                            <svg class="svg-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                            Pronounce
+                        </button>
+                    </div>
+
+                    <div class="builder-palette-label">LETTERS</div>
+                    <div class="builder-grid" id="letterGrid"></div>
+
+                    <div class="builder-palette-label">HARAKAT (VOWELS)</div>
+                    <div class="builder-grid" id="harakatGrid" style="grid-template-columns: repeat(4, 1fr);"></div>
+                </div>
             </div>
 
             <!-- TAB: QURAN -->
             <div id="view-quran" class="tab-view" style="display: none;">
                 <div class="section-title">Quran Browser</div>
-                <div class="section-sub">Read short surahs with translation & transliteration</div>
+                <div class="section-sub">Read 20 short surahs. Upload audio to listen offline.</div>
+                
+                <div class="search-bar">
+                    <svg class="svg-icon search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" class="search-input" id="surahSearch" placeholder="Search Surah..." oninput="filterSurahs()">
+                </div>
+
                 <div id="surahListContainer" style="padding-top: 8px;"></div>
                 <div id="surahDetailContainer"></div>
             </div>
@@ -1439,6 +1684,10 @@
                         <div style="flex:1;">
                             <h3 style="font-size: 18px; font-weight: 800;" id="profileUserName">Learner</h3>
                             <p style="font-size: 13px; color: var(--text-muted);" id="profileUserEmail">guest@alif.app</p>
+                            <div class="freeze-badge" id="freezeBadge">
+                                <svg class="svg-icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+                                <span id="freezeCount">1</span> Streak Freeze(s)
+                            </div>
                         </div>
                         <div style="text-align:right;">
                             <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Level</div>
@@ -1464,6 +1713,50 @@
 
                 <div style="padding: 0 16px 8px; font-size: 14px; font-weight: 800; color: var(--text-gold);">Achievements</div>
                 <div class="achievement-row" id="achievementRow"></div>
+
+                <div style="padding: 0 16px 8px; font-size: 14px; font-weight: 800; color: var(--text-gold);">Settings</div>
+                <div class="settings-group">
+                    <div class="setting-item" onclick="toggleSetting('sound')">
+                        <div class="setting-info">
+                            <div class="setting-title">Sound Effects</div>
+                            <div class="setting-desc">Tones for correct/wrong answers</div>
+                        </div>
+                        <div class="toggle-switch on" id="toggle-sound"><div class="toggle-knob"></div></div>
+                    </div>
+                    <div class="setting-item" onclick="toggleSetting('arabicAudio')">
+                        <div class="setting-info">
+                            <div class="setting-title">Arabic Audio (TTS)</div>
+                            <div class="setting-desc">Read verses and words aloud</div>
+                        </div>
+                        <div class="toggle-switch on" id="toggle-arabicAudio"><div class="toggle-knob"></div></div>
+                    </div>
+                    <div class="setting-item" onclick="toggleSetting('vibrate')">
+                        <div class="setting-info">
+                            <div class="setting-title">Haptic Feedback</div>
+                            <div class="setting-desc">Vibrate on interactions</div>
+                        </div>
+                        <div class="toggle-switch on" id="toggle-vibrate"><div class="toggle-knob"></div></div>
+                    </div>
+                </div>
+
+                <div style="padding: 0 16px 8px; font-size: 14px; font-weight: 800; color: var(--text-gold);">Data Management</div>
+                <div class="settings-group">
+                    <div class="setting-item" onclick="exportProgress()">
+                        <div class="setting-info">
+                            <div class="setting-title">Export Progress</div>
+                            <div class="setting-desc">Download a backup file</div>
+                        </div>
+                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    </div>
+                    <div class="setting-item" onclick="document.getElementById('importFile').click()">
+                        <div class="setting-info">
+                            <div class="setting-title">Import Progress</div>
+                            <div class="setting-desc">Restore from backup file</div>
+                        </div>
+                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)">
+                </div>
 
                 <div style="padding: 16px;">
                     <button class="btn-minimal" style="color: var(--ruby-coral); border-color: rgba(244, 63, 94, 0.3); margin-bottom: 10px;" onclick="resetProgress()">Reset Progress</button>
@@ -1528,7 +1821,7 @@
             <div class="lesson-tag" id="exerciseTag">LESSON 1</div>
             <div class="arabic-hero-text" id="exerciseArabic">
                 بَــيْــت
-                <button class="speaker-btn" onclick="speakArabic(document.getElementById('exerciseArabic').innerText.trim())" style="margin-top:0; width: 32px; height: 32px;">
+                <button class="speaker-btn" onclick="speakArabic(document.getElementById('exerciseArabic').innerText.trim(), 1)" style="margin-top:0; width: 32px; height: 32px;">
                     <svg class="svg-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                 </button>
             </div>
@@ -1569,25 +1862,11 @@
 </div>
 
 <script>
-    // ==========================================================================
-    // PWA SERVICE WORKER & MANIFEST REGISTRATION
-    // ==========================================================================
+    // PWA Setup
     const manifest = {
-        name: "Alif — Essential Arabic & Quranic Engine",
-        short_name: "Alif",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#050D0B",
-        theme_color: "#07120F",
-        description: "Outcome-Driven Arabic Mastery",
-        icons: [
-            {
-                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2307120F'/%3E%3Ctext x='50%25' y='50%25' font-size='280' fill='%23D4AF37' text-anchor='middle' dy='.35em' font-family='Arial'%3E%D8%A3%3C/text%3E%3C/svg%3E",
-                sizes: "512x512",
-                type: "image/svg+xml",
-                purpose: "any maskable"
-            }
-        ]
+        name: "Alif — Essential Arabic & Quranic Engine", short_name: "Alif", start_url: ".",
+        display: "standalone", background_color: "#050D0B", theme_color: "#07120F",
+        icons: [{ src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2307120F'/%3E%3Ctext x='50%25' y='50%25' font-size='280' fill='%23D4AF37' text-anchor='middle' dy='.35em' font-family='Arial'%3E%D8%A3%3C/text%3E%3C/svg%3E", sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
     };
     const stringManifest = JSON.stringify(manifest);
     const blob = new Blob([stringManifest], {type: 'application/json'});
@@ -1604,138 +1883,110 @@
 
     let deferredPrompt;
     window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
+        e.preventDefault(); deferredPrompt = e;
         document.getElementById('installBanner').classList.remove('hidden');
     });
     document.getElementById('installBtn').addEventListener('click', async () => {
         if (deferredPrompt) {
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            deferredPrompt = null;
-            document.getElementById('installBanner').classList.add('hidden');
+            deferredPrompt.prompt(); const { outcome } = await deferredPrompt.userChoice;
+            deferredPrompt = null; document.getElementById('installBanner').classList.add('hidden');
         }
     });
-    document.getElementById('dismissBtn').addEventListener('click', () => {
-        document.getElementById('installBanner').classList.add('hidden');
-    });
+    document.getElementById('dismissBtn').addEventListener('click', () => document.getElementById('installBanner').classList.add('hidden'));
 
     // ==========================================================================
-    // CURRICULUM — 32 LESSONS
+    // INDEXED DB FOR AUDIO UPLOADS
+    // ==========================================================================
+    let audioDB;
+    function initAudioDB() {
+        return new Promise((resolve) => {
+            const request = indexedDB.open("AlifAudioDB", 1);
+            request.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains('surahAudio')) {
+                    db.createObjectStore('surahAudio', { keyPath: 'id' });
+                }
+            };
+            request.onsuccess = (e) => { audioDB = e.target.result; resolve(); };
+            request.onerror = () => resolve();
+        });
+    }
+    async function saveAudioToDB(id, file) {
+        return new Promise((resolve) => {
+            const tx = audioDB.transaction("surahAudio", "readwrite");
+            tx.objectStore("surahAudio").put({ id, file });
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+        });
+    }
+    async function getAudioFromDB(id) {
+        return new Promise((resolve) => {
+            const tx = audioDB.transaction("surahAudio", "readonly");
+            const req = tx.objectStore("surahAudio").get(id);
+            req.onsuccess = () => resolve(req.result ? req.result.file : null);
+            req.onerror = () => resolve(null);
+        });
+    }
+
+    // ==========================================================================
+    // CURRICULUM — 40 LESSONS
     // ==========================================================================
     const lessonCatalog = [
         // TRACK 1: THE ALPHABET (1-6)
-        { id: 1, track: "Track 1 • The Alphabet", title: "First Letters", sub: "Alif, Baa, Taa",
-          type: "MULTIPLE_CHOICE", arabic: "ا", translit: "Alif", prompt: "Which letter is 'Alif'?",
-          options: ["ا (Alif)", "ب (Baa)", "ت (Taa)", "ث (Tha)"], correctIndex: 0 },
-        { id: 2, track: "Track 1 • The Alphabet", title: "Middle Letters", sub: "Jeem, Haa, Khaa",
-          type: "MULTIPLE_CHOICE", arabic: "خ", translit: "Khaa", prompt: "Identify the letter 'Khaa' (sharp kh sound).",
-          options: ["ج (Jeem)", "ح (Haa)", "خ (Khaa)", "د (Dal)"], correctIndex: 2 },
-        { id: 3, track: "Track 1 • The Alphabet", title: "Middle Letters 2", sub: "Seen, Sheen, Saad",
-          type: "MULTIPLE_CHOICE", arabic: "ش", translit: "Sheen", prompt: "Which letter is 'Sheen' (sh sound)?",
-          options: ["س (Seen)", "ش (Sheen)", "ص (Saad)", "ض (Dad)"], correctIndex: 1 },
-        { id: 4, track: "Track 1 • The Alphabet", title: "Tail Letters", sub: "Ayn, Ghayn, Faa",
-          type: "MULTIPLE_CHOICE", arabic: "ع", translit: "Ayn", prompt: "Identify the letter 'Ayn'.",
-          options: ["ف (Faa)", "ق (Qaf)", "ع (Ayn)", "غ (Ghayn)"], correctIndex: 2 },
-        { id: 5, track: "Track 1 • The Alphabet", title: "Final Letters", sub: "Laam, Meem, Noon",
-          type: "MULTIPLE_CHOICE", arabic: "م", translit: "Meem", prompt: "Which letter is 'Meem' (m sound)?",
-          options: ["ل (Laam)", "م (Meem)", "ن (Noon)", "ه (Haa)"], correctIndex: 1 },
-        { id: 25, track: "Track 1 • The Alphabet", title: "Last Letters", sub: "Waw & Yaa",
-          type: "MULTIPLE_CHOICE", arabic: "و", translit: "Waw", prompt: "Which letter is 'Waw' (w sound)?",
-          options: ["ي (Yaa)", "ه (Haa)", "و (Waw)", "ن (Noon)"], correctIndex: 2 },
+        { id: 1, track: "Track 1 • The Alphabet", title: "First Letters", sub: "Alif, Baa, Taa", type: "MULTIPLE_CHOICE", arabic: "ا", translit: "Alif", prompt: "Which letter is 'Alif'?", options: ["ا (Alif)", "ب (Baa)", "ت (Taa)", "ث (Tha)"], correctIndex: 0 },
+        { id: 2, track: "Track 1 • The Alphabet", title: "Middle Letters", sub: "Jeem, Haa, Khaa", type: "MULTIPLE_CHOICE", arabic: "خ", translit: "Khaa", prompt: "Identify the letter 'Khaa' (sharp kh sound).", options: ["ج (Jeem)", "ح (Haa)", "خ (Khaa)", "د (Dal)"], correctIndex: 2 },
+        { id: 3, track: "Track 1 • The Alphabet", title: "Middle Letters 2", sub: "Seen, Sheen, Saad", type: "MULTIPLE_CHOICE", arabic: "ش", translit: "Sheen", prompt: "Which letter is 'Sheen' (sh sound)?", options: ["س (Seen)", "ش (Sheen)", "ص (Saad)", "ض (Dad)"], correctIndex: 1 },
+        { id: 4, track: "Track 1 • The Alphabet", title: "Tail Letters", sub: "Ayn, Ghayn, Faa", type: "MULTIPLE_CHOICE", arabic: "ع", translit: "Ayn", prompt: "Identify the letter 'Ayn'.", options: ["ف (Faa)", "ق (Qaf)", "ع (Ayn)", "غ (Ghayn)"], correctIndex: 2 },
+        { id: 5, track: "Track 1 • The Alphabet", title: "Final Letters", sub: "Laam, Meem, Noon", type: "MULTIPLE_CHOICE", arabic: "م", translit: "Meem", prompt: "Which letter is 'Meem' (m sound)?", options: ["ل (Laam)", "م (Meem)", "ن (Noon)", "ه (Haa)"], correctIndex: 1 },
+        { id: 25, track: "Track 1 • The Alphabet", title: "Last Letters", sub: "Waw & Yaa", type: "MULTIPLE_CHOICE", arabic: "و", translit: "Waw", prompt: "Which letter is 'Waw' (w sound)?", options: ["ي (Yaa)", "ه (Haa)", "و (Waw)", "ن (Noon)"], correctIndex: 2 },
 
-        // TRACK 2: VOWEL MARKS (HARAKAT) (7-11)
-        { id: 6, track: "Track 2 • Vowel Marks", title: "Fatha (َ)", sub: "The 'a' sound",
-          type: "MULTIPLE_CHOICE", arabic: "بَ", translit: "Ba", prompt: "What sound does Baa with a Fatha make?",
-          options: ["Bi (بِ)", "Ba (بَ)", "Bu (بُ)", "B (بْ)"], correctIndex: 1 },
-        { id: 7, track: "Track 2 • Vowel Marks", title: "Kasra (ِ)", sub: "The 'i' sound",
-          type: "MULTIPLE_CHOICE", arabic: "بِ", translit: "Bi", prompt: "What sound does Baa with a Kasra make?",
-          options: ["Ba (بَ)", "Bu (بُ)", "Bi (بِ)", "B (بْ)"], correctIndex: 2 },
-        { id: 8, track: "Track 2 • Vowel Marks", title: "Damma (ُ)", sub: "The 'u' sound",
-          type: "MULTIPLE_CHOICE", arabic: "بُ", translit: "Bu", prompt: "What sound does Baa with a Damma make?",
-          options: ["Bu (بُ)", "Ba (بَ)", "Bi (بِ)", "B (بْ)"], correctIndex: 0 },
-        { id: 9, track: "Track 2 • Vowel Marks", title: "Sukoon (ْ)", sub: "No vowel",
-          type: "MULTIPLE_CHOICE", arabic: "بْ", translit: "B", prompt: "What does a Sukoon above a letter indicate?",
-          options: ["A long vowel", "No vowel (consonant only)", "A double consonant", "An 'a' sound"], correctIndex: 1 },
-        { id: 10, track: "Track 2 • Vowel Marks", title: "Shadda (ّ)", sub: "Doubled consonant",
-          type: "MULTIPLE_CHOICE", arabic: "رَبّ", translit: "Rabb", prompt: "The Shaddah on 'Rabb' indicates:",
-          options: ["A doubled consonant (Rab-b)", "A long vowel", "A silent letter", "An 'i' sound"], correctIndex: 0 },
-        { id: 26, track: "Track 2 • Vowel Marks", title: "Tanwin (ً)", sub: "Double Vowel 'an'",
-          type: "MULTIPLE_CHOICE", arabic: "بٌ", translit: "Bun", prompt: "What sound does the double Damma (Tanwin) make?",
-          options: ["'a' sound", "'an' sound", "'un' sound", "Silent"], correctIndex: 2 },
+        // TRACK 2: VOWEL MARKS (7-11)
+        { id: 6, track: "Track 2 • Vowel Marks", title: "Fatha (َ)", sub: "The 'a' sound", type: "MULTIPLE_CHOICE", arabic: "بَ", translit: "Ba", prompt: "What sound does Baa with a Fatha make?", options: ["Bi (بِ)", "Ba (بَ)", "Bu (بُ)", "B (بْ)"], correctIndex: 1 },
+        { id: 7, track: "Track 2 • Vowel Marks", title: "Kasra (ِ)", sub: "The 'i' sound", type: "MULTIPLE_CHOICE", arabic: "بِ", translit: "Bi", prompt: "What sound does Baa with a Kasra make?", options: ["Ba (بَ)", "Bu (بُ)", "Bi (بِ)", "B (بْ)"], correctIndex: 2 },
+        { id: 8, track: "Track 2 • Vowel Marks", title: "Damma (ُ)", sub: "The 'u' sound", type: "MULTIPLE_CHOICE", arabic: "بُ", translit: "Bu", prompt: "What sound does Baa with a Damma make?", options: ["Bu (بُ)", "Ba (بَ)", "Bi (بِ)", "B (بْ)"], correctIndex: 0 },
+        { id: 9, track: "Track 2 • Vowel Marks", title: "Sukoon (ْ)", sub: "No vowel", type: "MULTIPLE_CHOICE", arabic: "بْ", translit: "B", prompt: "What does a Sukoon above a letter indicate?", options: ["A long vowel", "No vowel (consonant only)", "A double consonant", "An 'a' sound"], correctIndex: 1 },
+        { id: 10, track: "Track 2 • Vowel Marks", title: "Shadda (ّ)", sub: "Doubled consonant", type: "MULTIPLE_CHOICE", arabic: "رَبّ", translit: "Rabb", prompt: "The Shaddah on 'Rabb' indicates:", options: ["A doubled consonant (Rab-b)", "A long vowel", "A silent letter", "An 'i' sound"], correctIndex: 0 },
+        { id: 26, track: "Track 2 • Vowel Marks", title: "Tanwin (ً)", sub: "Double Vowel 'an'", type: "MULTIPLE_CHOICE", arabic: "بٌ", translit: "Bun", prompt: "What sound does the double Damma (Tanwin) make?", options: ["'a' sound", "'an' sound", "'un' sound", "Silent"], correctIndex: 2 },
 
         // TRACK 3: JOINING & WORDS (12-16)
-        { id: 11, track: "Track 3 • Joining & Words", title: "Non-Connecting", sub: "The Rule of (ا د ذ ر ز و)",
-          type: "MULTIPLE_CHOICE", arabic: "وَلَد", translit: "Walad", prompt: "Why does Waw (و) not connect to Laam (ل) in 'Walad'?",
-          options: ["It is a non-connector", "It is at the end", "It has a Sukoon", "It is silent"], correctIndex: 0 },
-        { id: 12, track: "Track 3 • Joining & Words", title: "Forming 'Bayt'", sub: "House",
-          type: "WORD_ORDERING", arabic: "بَيْت", translit: "Bayt", prompt: "Assemble the letters to form 'Bayt' (House): Baa - Yaa - Taa",
-          chips: ["ت", "ي", "ب"], expectedOrder: ["ب", "ي", "ت"] },
-        { id: 13, track: "Track 3 • Joining & Words", title: "Forming 'Bab'", sub: "Door",
-          type: "WORD_ORDERING", arabic: "بَاب", translit: "Bab", prompt: "Assemble the letters to form 'Bab' (Door): Baa - Alif - Baa",
-          chips: ["ب", "ا", "ب"], expectedOrder: ["ب", "ا", "ب"] },
-        { id: 14, track: "Track 3 • Joining & Words", title: "Forming 'Kitab'", sub: "Book",
-          type: "WORD_ORDERING", arabic: "كِتَاب", translit: "Kitab", prompt: "Assemble 'Kitab' (Book): Kaf - Taa - Alif - Baa",
-          chips: ["ب", "ا", "ت", "ك"], expectedOrder: ["ك", "ت", "ا", "ب"] },
-        { id: 15, track: "Track 3 • Joining & Words", title: "Long Vowels", sub: "Alif, Waw, Yaa",
-          type: "MULTIPLE_CHOICE", arabic: "قَال", translit: "Qaala", prompt: "In 'Qaala' (He said), what does the Alif (ا) do?",
-          options: ["Extends the 'a' sound", "Makes it silent", "Adds an 'i' sound", "Doubles the consonant"], correctIndex: 0 },
+        { id: 11, track: "Track 3 • Joining & Words", title: "Non-Connecting", sub: "The Rule of (ا د ذ ر ز و)", type: "MULTIPLE_CHOICE", arabic: "وَلَد", translit: "Walad", prompt: "Why does Waw (و) not connect to Laam (ل) in 'Walad'?", options: ["It is a non-connector", "It is at the end", "It has a Sukoon", "It is silent"], correctIndex: 0 },
+        { id: 12, track: "Track 3 • Joining & Words", title: "Forming 'Bayt'", sub: "House", type: "WORD_ORDERING", arabic: "بَيْت", translit: "Bayt", prompt: "Assemble the letters to form 'Bayt' (House): Baa - Yaa - Taa", chips: ["ت", "ي", "ب"], expectedOrder: ["ب", "ي", "ت"] },
+        { id: 13, track: "Track 3 • Joining & Words", title: "Forming 'Bab'", sub: "Door", type: "WORD_ORDERING", arabic: "بَاب", translit: "Bab", prompt: "Assemble the letters to form 'Bab' (Door): Baa - Alif - Baa", chips: ["ب", "ا", "ب"], expectedOrder: ["ب", "ا", "ب"] },
+        { id: 14, track: "Track 3 • Joining & Words", title: "Forming 'Kitab'", sub: "Book", type: "WORD_ORDERING", arabic: "كِتَاب", translit: "Kitab", prompt: "Assemble 'Kitab' (Book): Kaf - Taa - Alif - Baa", chips: ["ب", "ا", "ت", "ك"], expectedOrder: ["ك", "ت", "ا", "ب"] },
+        { id: 15, track: "Track 3 • Joining & Words", title: "Long Vowels", sub: "Alif, Waw, Yaa", type: "MULTIPLE_CHOICE", arabic: "قَال", translit: "Qaala", prompt: "In 'Qaala' (He said), what does the Alif (ا) do?", options: ["Extends the 'a' sound", "Makes it silent", "Adds an 'i' sound", "Doubles the consonant"], correctIndex: 0 },
+        { id: 33, track: "Track 3 • Joining & Words", title: "Prepositions", sub: "In (Fi)", type: "MULTIPLE_CHOICE", arabic: "فِي", translit: "Fee", prompt: "What does 'Fee' mean?", options: ["On", "In", "From", "To"], correctIndex: 1 },
 
         // TRACK 4: ESSENTIAL VOCAB (17-23)
-        { id: 16, track: "Track 4 • Essential Vocab", title: "Sacred Greetings", sub: "As-Salamu 'Alaykum",
-          type: "MULTIPLE_CHOICE", arabic: "السَّلَامُ عَلَيْكُمْ", translit: "As-Salamu 'Alaykum", prompt: "What is the traditional response to 'As-Salamu 'Alaykum'?",
-          options: ["Wa 'Alaykumu As-Salam", "Shukran Jazeelan", "Ahlan wa Sahlan", "Sabah Al-Khayr"], correctIndex: 0 },
-        { id: 17, track: "Track 4 • Essential Vocab", title: "Courtesy", sub: "Shukran & 'Afwan",
-          type: "MULTIPLE_CHOICE", arabic: "شُكْرًا", translit: "Shukran", prompt: "How do you say 'Thank you' in Arabic?",
-          options: ["Min Fadlik", "Afwan", "Na'am", "Shukran"], correctIndex: 3 },
-        { id: 18, track: "Track 4 • Essential Vocab", title: "Common Objects", sub: "Book & Pen",
-          type: "MULTIPLE_CHOICE", arabic: "كِتَاب وَقَلَم", translit: "Kitab wa Qalam", prompt: "Translate 'Kitab wa Qalam':",
-          options: ["A door and a key", "A book and a pen", "A house and a room", "A chair and a table"], correctIndex: 1 },
-        { id: 19, track: "Track 4 • Essential Vocab", title: "Asking Directions", sub: "Ayna (Where is...?)",
-          type: "MULTIPLE_CHOICE", arabic: "أَيْنَ الْمَسْجِدُ؟", translit: "Ayna Al-Masjid?", prompt: "Translate 'Ayna Al-Masjid?':",
-          options: ["Where is the mosque?", "When is the prayer?", "Who is in the mosque?", "Is the mosque open?"], correctIndex: 0 },
-        { id: 20, track: "Track 4 • Essential Vocab", title: "Introductions", sub: "My Name is...",
-          type: "WORD_ORDERING", arabic: "اسْمِي طَارِق", translit: "Ismi Tariq", prompt: "Assemble 'My name is Tariq': Ismi - Tariq",
-          chips: ["طَارِق", "اسْمِي"], expectedOrder: ["اسْمِي", "طَارِق"] },
-        { id: 27, track: "Track 4 • Essential Vocab", title: "Family", sub: "Father & Mother",
-          type: "MULTIPLE_CHOICE", arabic: "أُمّ", translit: "Umm", prompt: "What does 'Umm' mean?",
-          options: ["Father", "Mother", "Son", "Daughter"], correctIndex: 1 },
-        { id: 28, track: "Track 4 • Essential Vocab", title: "Numbers", sub: "1 to 3",
-          type: "MULTIPLE_CHOICE", arabic: "اثْنَان", translit: "Ithnan", prompt: "Translate 'Ithnan':",
-          options: ["One", "Two", "Three", "Four"], correctIndex: 1 },
-        { id: 29, track: "Track 4 • Essential Vocab", title: "Common Phrases", sub: "In sha Allah",
-          type: "MULTIPLE_CHOICE", arabic: "إِنْ شَاءَ اللَّه", translit: "In sha Allah", prompt: "What does 'In sha Allah' mean?",
-          options: ["God is Great", "If Allah wills", "All praise to God", "Peace be upon you"], correctIndex: 1 },
+        { id: 16, track: "Track 4 • Essential Vocab", title: "Sacred Greetings", sub: "As-Salamu 'Alaykum", type: "MULTIPLE_CHOICE", arabic: "السَّلَامُ عَلَيْكُمْ", translit: "As-Salamu 'Alaykum", prompt: "What is the traditional response to 'As-Salamu 'Alaykum'?", options: ["Wa 'Alaykumu As-Salam", "Shukran Jazeelan", "Ahlan wa Sahlan", "Sabah Al-Khayr"], correctIndex: 0 },
+        { id: 17, track: "Track 4 • Essential Vocab", title: "Courtesy", sub: "Shukran & 'Afwan", type: "MULTIPLE_CHOICE", arabic: "شُكْرًا", translit: "Shukran", prompt: "How do you say 'Thank you' in Arabic?", options: ["Min Fadlik", "Afwan", "Na'am", "Shukran"], correctIndex: 3 },
+        { id: 18, track: "Track 4 • Essential Vocab", title: "Common Objects", sub: "Book & Pen", type: "MULTIPLE_CHOICE", arabic: "كِتَاب وَقَلَم", translit: "Kitab wa Qalam", prompt: "Translate 'Kitab wa Qalam':", options: ["A door and a key", "A book and a pen", "A house and a room", "A chair and a table"], correctIndex: 1 },
+        { id: 19, track: "Track 4 • Essential Vocab", title: "Asking Directions", sub: "Ayna (Where is...?)", type: "MULTIPLE_CHOICE", arabic: "أَيْنَ الْمَسْجِدُ؟", translit: "Ayna Al-Masjid?", prompt: "Translate 'Ayna Al-Masjid?':", options: ["Where is the mosque?", "When is the prayer?", "Who is in the mosque?", "Is the mosque open?"], correctIndex: 0 },
+        { id: 20, track: "Track 4 • Essential Vocab", title: "Introductions", sub: "My Name is...", type: "WORD_ORDERING", arabic: "اسْمِي طَارِق", translit: "Ismi Tariq", prompt: "Assemble 'My name is Tariq': Ismi - Tariq", chips: ["طَارِق", "اسْمِي"], expectedOrder: ["اسْمِي", "طَارِق"] },
+        { id: 27, track: "Track 4 • Essential Vocab", title: "Family", sub: "Father & Mother", type: "MULTIPLE_CHOICE", arabic: "أُمّ", translit: "Umm", prompt: "What does 'Umm' mean?", options: ["Father", "Mother", "Son", "Daughter"], correctIndex: 1 },
+        { id: 28, track: "Track 4 • Essential Vocab", title: "Numbers", sub: "1 to 3", type: "MULTIPLE_CHOICE", arabic: "اثْنَان", translit: "Ithnan", prompt: "Translate 'Ithnan':", options: ["One", "Two", "Three", "Four"], correctIndex: 1 },
+        { id: 29, track: "Track 4 • Essential Vocab", title: "Common Phrases", sub: "In sha Allah", type: "MULTIPLE_CHOICE", arabic: "إِنْ شَاءَ اللَّه", translit: "In sha Allah", prompt: "What does 'In sha Allah' mean?", options: ["God is Great", "If Allah wills", "All praise to God", "Peace be upon you"], correctIndex: 1 },
+        { id: 34, track: "Track 4 • Essential Vocab", title: "Pronouns", sub: "He & She", type: "MULTIPLE_CHOICE", arabic: "هُوَ", translit: "Huwa", prompt: "What does 'Huwa' mean?", options: ["He", "She", "They", "We"], correctIndex: 0 },
+        { id: 35, track: "Track 4 • Essential Vocab", title: "Question Words", sub: "What (Ma)", type: "MULTIPLE_CHOICE", arabic: "مَا", translit: "Ma", prompt: "What does 'Ma' mean?", options: ["Who", "What", "Where", "When"], correctIndex: 1 },
 
         // TRACK 5: QURANIC COMPREHENSION (24-32)
-        { id: 21, track: "Track 5 • Quranic Comprehension", title: "Bismillah", sub: "Surah Al-Fatiha v1",
-          type: "MULTIPLE_CHOICE", arabic: "بِسْمِ اللَّهِ", translit: "Bismillah", prompt: "Translate 'Bismillah':",
-          options: ["In the name of Allah", "All praise is to Allah", "Allah is the Greatest", "I seek refuge in Allah"], correctIndex: 0 },
-        { id: 22, track: "Track 5 • Quranic Comprehension", title: "Alhamdulillah", sub: "Surah Al-Fatiha v2",
-          type: "MULTIPLE_CHOICE", arabic: "الْحَمْدُ لِلَّهِ", translit: "Alhamdulillah", prompt: "What does 'Alhamdulillah' mean?",
-          options: ["All praise is for Allah", "Allah is Most Merciful", "Allah is One", "Allah knows best"], correctIndex: 0 },
-        { id: 23, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Ikhlas v1", sub: "Concept of Tawheed",
-          type: "VOICE_SIMULATION", arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ", translit: "Qul Huwa Allahu Ahad", prompt: "Tap to simulate reciting Ayah 1 of Surah Al-Ikhlas:",
-          options: ["Recite Ayah"], correctIndex: 0 },
-        { id: 24, track: "Track 5 • Quranic Comprehension", title: "Surah An-Nasr", sub: "Victory of Allah",
-          type: "MULTIPLE_CHOICE", arabic: "نَصْرُ اللَّهِ", translit: "Nasrullah", prompt: "Translate 'Nasrullah' in Surah An-Nasr:",
-          options: ["The Help/Victory of Allah", "The House of Allah", "The Mercy of Allah", "The Book of Allah"], correctIndex: 0 },
-        { id: 30, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Asr v1", sub: "Time",
-          type: "MULTIPLE_CHOICE", arabic: "وَالْعَصْرِ", translit: "Wal-Asr", prompt: "What is 'Asr' referring to in Surah Al-Asr?",
-          options: ["The Day", "The Night", "Time / Era", "The Sun"], correctIndex: 2 },
-        { id: 31, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Ikhlas v3", sub: "No Offspring",
-          type: "MULTIPLE_CHOICE", arabic: "لَمْ يَلِدْ", translit: "Lam Yalid", prompt: "Translate 'Lam Yalid' (He has never had offspring):",
-          options: ["He did not create", "He has no partner", "He did not beget", "He is not seen"], correctIndex: 2 },
-        { id: 32, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Kawthar v1", sub: "Abundance",
-          type: "MULTIPLE_CHOICE", arabic: "الْكَوْثَر", translit: "Al-Kawthar", prompt: "What is 'Al-Kawthar' in Surah Al-Kawthar?",
-          options: ["A river in Paradise", "The Day of Judgment", "The Quran", "The Prophet"], correctIndex: 0 }
+        { id: 21, track: "Track 5 • Quranic Comprehension", title: "Bismillah", sub: "Surah Al-Fatiha v1", type: "MULTIPLE_CHOICE", arabic: "بِسْمِ اللَّهِ", translit: "Bismillah", prompt: "Translate 'Bismillah':", options: ["In the name of Allah", "All praise is to Allah", "Allah is the Greatest", "I seek refuge in Allah"], correctIndex: 0 },
+        { id: 22, track: "Track 5 • Quranic Comprehension", title: "Alhamdulillah", sub: "Surah Al-Fatiha v2", type: "MULTIPLE_CHOICE", arabic: "الْحَمْدُ لِلَّهِ", translit: "Alhamdulillah", prompt: "What does 'Alhamdulillah' mean?", options: ["All praise is for Allah", "Allah is Most Merciful", "Allah is One", "Allah knows best"], correctIndex: 0 },
+        { id: 23, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Ikhlas v1", sub: "Concept of Tawheed", type: "VOICE_SIMULATION", arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ", translit: "Qul Huwa Allahu Ahad", prompt: "Tap to simulate reciting Ayah 1 of Surah Al-Ikhlas:", options: ["Recite Ayah"], correctIndex: 0 },
+        { id: 24, track: "Track 5 • Quranic Comprehension", title: "Surah An-Nasr", sub: "Victory of Allah", type: "MULTIPLE_CHOICE", arabic: "نَصْرُ اللَّهِ", translit: "Nasrullah", prompt: "Translate 'Nasrullah' in Surah An-Nasr:", options: ["The Help/Victory of Allah", "The House of Allah", "The Mercy of Allah", "The Book of Allah"], correctIndex: 0 },
+        { id: 30, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Asr v1", sub: "Time", type: "MULTIPLE_CHOICE", arabic: "وَالْعَصْرِ", translit: "Wal-Asr", prompt: "What is 'Asr' referring to in Surah Al-Asr?", options: ["The Day", "The Night", "Time / Era", "The Sun"], correctIndex: 2 },
+        { id: 31, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Ikhlas v3", sub: "No Offspring", type: "MULTIPLE_CHOICE", arabic: "لَمْ يَلِدْ", translit: "Lam Yalid", prompt: "Translate 'Lam Yalid' (He has never had offspring):", options: ["He did not create", "He has no partner", "He did not beget", "He is not seen"], correctIndex: 2 },
+        { id: 32, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Kawthar v1", sub: "Abundance", type: "MULTIPLE_CHOICE", arabic: "الْكَوْثَر", translit: "Al-Kawthar", prompt: "What is 'Al-Kawthar' in Surah Al-Kawthar?", options: ["A river in Paradise", "The Day of Judgment", "The Quran", "The Prophet"], correctIndex: 0 },
+        { id: 36, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Falaq v4", sub: "Blowers on Knots", type: "MULTIPLE_CHOICE", arabic: "النَّفَّاثَاتِ", translit: "An-Naffathat", prompt: "Who are 'An-Naffathat' in Surah Al-Falaq?", options: ["Thieves", "Blowers on knots (witches)", "Liars", "Hypocrites"], correctIndex: 1 },
+        { id: 37, track: "Track 5 • Quranic Comprehension", title: "Surah An-Nas v3", sub: "God of Mankind", type: "MULTIPLE_CHOICE", arabic: "إِلَٰهِ النَّاسِ", translit: "Ilah an-Nas", prompt: "Translate 'Ilah an-Nas':", options: ["King of Mankind", "Lord of Mankind", "God of Mankind", "Creator of Mankind"], correctIndex: 2 },
+        { id: 38, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Humazah v1", sub: "The Slanderer", type: "MULTIPLE_CHOICE", arabic: "وَيْلٌ لِّكُلِّ هُمَزَةٍ", translit: "Waylun likulli humazah", prompt: "What is a 'Humazah'?", options: ["A giver of charity", "A backbiter/slanderer", "A fighter", "A scholar"], correctIndex: 1 },
+        { id: 39, track: "Track 5 • Quranic Comprehension", title: "Surah Al-Qariah v1", sub: "The Striking Hour", type: "MULTIPLE_CHOICE", arabic: "الْقَارِعَةُ", translit: "Al-Qari'ah", prompt: "What does 'Al-Qari'ah' refer to?", options: ["The Day of Judgment", "The Trumpet", "The Resurrection", "The Hellfire"], correctIndex: 0 },
+        { id: 40, track: "Track 5 • Quranic Comprehension", title: "Surah Az-Zalzalah v1", sub: "The Earthquake", type: "MULTIPLE_CHOICE", arabic: "زُلْزِلَتِ الْأَرْضُ", translit: "Zulzilat al-ard", prompt: "Translate 'Zulzilat al-ard':", options: ["When the earth is shaken", "When the sky is split", "When the sun is folded", "When the stars fall"], correctIndex: 0 }
     ];
 
-    // Sort lessons by ID so they appear in chronological order regardless of array order
     lessonCatalog.sort((a, b) => a.id - b.id);
 
     // ==========================================================================
-    // FLASHCARD REFERENCE DATA
+    // FLASHCARD REFERENCE DATA & BUILDER DICTIONARY
     // ==========================================================================
     const alphabetData = [
         {a:"ا", t:"Alif", m:"The first letter, carries a long 'aa' sound."}, {a:"ب", t:"Baa", m:"The 'b' sound."},
@@ -1780,12 +2031,23 @@
         { id: 'roots', title: 'Root System', sub: 'Triliteral Roots', icon: '<path d="M12 2L4 8v8l8 6 8-6V8z"/><path d="M12 2v20M4 8l8 6 8-6"/>' }
     ];
 
+    // Builder Data
+    const builderLetters = ["ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي"];
+    const builderHarakat = ["َ","ِ","ُ","ْ","ّ","ً","ٍ","ٌ"];
+    const builderDictionary = {
+        "بَيْت": "House", "كِتَاب": "Book", "بَاب": "Door", "وَلَد": "Boy / Child", "مَسْجِد": "Mosque",
+        "رَجُل": "Man", "مَرْأَة": "Woman", "مَاء": "Water", "خُبْز": "Bread", "لَحْم": "Meat",
+        "حَلِيب": "Milk", "شَمْس": "Sun", "قَمَر": "Moon", "نَهَار": "Day", "لَيْل": "Night",
+        "جَنَّة": "Paradise", "نَار": "Fire", "رَبّ": "Lord", "إِلَٰه": "God / Deity", "كَلْب": "Dog",
+        "قِطّ": "Cat", "يَد": "Hand", "رَجْل": "Foot/Leg", "رَأْس": "Head", "قَلْب": "Heart",
+        "عَيْن": "Eye", "أُذُن": "Ear", "فَم": "Mouth", "سِنّ": "Tooth"
+    };
+
     // ==========================================================================
-    // QURAN SURAH DATA (12 Surahs)
+    // QURAN SURAH DATA (20 Surahs)
     // ==========================================================================
     const quranSurahs = [
-        { id: 1, name: "Al-Fatiha", nameArabic: "الفاتحة", verses: 7, meaning: "The Opening",
-          ayahs: [
+        { id: 1, name: "Al-Fatiha", nameArabic: "الفاتحة", verses: 7, meaning: "The Opening", ayahs: [
             { arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", translit: "Bismillah ir-Rahman ir-Raheem", trans: "In the name of Allah, the Most Gracious, the Most Merciful." },
             { arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", translit: "Al-hamdu lillahi Rabb il-'alameen", trans: "All praise is for Allah—Lord of all worlds." },
             { arabic: "الرَّحْمَٰنِ الرَّحِيمِ", translit: "Ar-Rahman ir-Raheem", trans: "The Most Compassionate, the Most Merciful." },
@@ -1793,94 +2055,72 @@
             { arabic: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", translit: "Iyyaka na'budu wa iyyaka nasta'een", trans: "You alone we worship, and You alone we ask for help." },
             { arabic: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", translit: "Ihdina as-sirata al-mustaqeem", trans: "Guide us along the Straight Path." },
             { arabic: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", translit: "Sirata allatheena an'amta 'alayhim ghayri al-maghdoobi 'alayhim wa la ad-dalleen", trans: "The Path of those You have blessed—not those You are displeased with, or those who are astray." }
-          ]
-        },
-        { id: 2, name: "Al-Ikhlas", nameArabic: "الإخلاص", verses: 4, meaning: "Sincerity",
-          ayahs: [
+        ]},
+        { id: 2, name: "Al-Ikhlas", nameArabic: "الإخلاص", verses: 4, meaning: "Sincerity", ayahs: [
             { arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ", translit: "Qul huwa Allahu ahad", trans: "Say: He is Allah, the One." },
             { arabic: "اللَّهُ الصَّمَدُ", translit: "Allahu as-samad", trans: "Allah is the Sustainment needed by all." },
             { arabic: "لَمْ يَلِدْ وَلَمْ يُولَدْ", translit: "Lam yalid wa lam yoolad", trans: "He has never had offspring, nor was He born." },
             { arabic: "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ", translit: "Wa lam yakun lahu kufuwan ahad", trans: "And there is none comparable to Him." }
-          ]
-        },
-        { id: 3, name: "Al-Falaq", nameArabic: "الفلق", verses: 5, meaning: "The Daybreak",
-          ayahs: [
+        ]},
+        { id: 3, name: "Al-Falaq", nameArabic: "الفلق", verses: 5, meaning: "The Daybreak", ayahs: [
             { arabic: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", translit: "Qul a'oodhu bi-Rabb il-falaq", trans: "Say: I seek refuge in the Lord of the daybreak." },
             { arabic: "مِن شَرِّ مَا خَلَقَ", translit: "Min sharri ma khalaq", trans: "From the evil of whatever He has created." },
             { arabic: "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", translit: "Wa min sharri ghasiqin itha waqab", trans: "And from the evil of the night when it grows dark." },
             { arabic: "وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ", translit: "Wa min sharri an-naffathati fil-'uqad", trans: "And from the evil of those who blow on knots." },
             { arabic: "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", translit: "Wa min sharri hasidin itha hasad", trans: "And from the evil of an envier when they envy." }
-          ]
-        },
-        { id: 4, name: "An-Nas", nameArabic: "الناس", verses: 6, meaning: "Mankind",
-          ayahs: [
+        ]},
+        { id: 4, name: "An-Nas", nameArabic: "الناس", verses: 6, meaning: "Mankind", ayahs: [
             { arabic: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ", translit: "Qul a'oodhu bi-Rabb in-nas", trans: "Say: I seek refuge in the Lord of mankind." },
             { arabic: "مَلِكِ النَّاسِ", translit: "Malik in-nas", trans: "The Master of mankind." },
             { arabic: "إِلَٰهِ النَّاسِ", translit: "Ilah in-nas", trans: "The God of mankind." },
             { arabic: "مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", translit: "Min sharri al-waswasi al-khannas", trans: "From the evil of the lurking whisperer." },
             { arabic: "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ", translit: "Allathee yuwaswisu fee sudoor in-nas", trans: "Who whispers into the hearts of humankind." },
             { arabic: "مِنَ الْجِنَّةِ وَالنَّاسِ", translit: "Mina al-jinnati wan-nas", trans: "From among jinn and humankind." }
-          ]
-        },
-        { id: 5, name: "Al-Kawthar", nameArabic: "الكوثر", verses: 3, meaning: "Abundance",
-          ayahs: [
+        ]},
+        { id: 5, name: "Al-Kawthar", nameArabic: "الكوثر", verses: 3, meaning: "Abundance", ayahs: [
             { arabic: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", translit: "Inna a'taynaka al-kawthar", trans: "Indeed, We have granted you ˹O Prophet˺ abundance." },
             { arabic: "فَصَلِّ لِرَبِّكَ وَانْحَرْ", translit: "Fasalli li-Rabbika wanhar", trans: "So pray and sacrifice to your Lord ˹alone˺." },
             { arabic: "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ", translit: "Inna shani'aka huwa al-abtar", trans: "Only the one who hates you is truly cut off ˹from any goodness˺." }
-          ]
-        },
-        { id: 6, name: "Al-Asr", nameArabic: "العصر", verses: 3, meaning: "Time",
-          ayahs: [
+        ]},
+        { id: 6, name: "Al-Asr", nameArabic: "العصر", verses: 3, meaning: "Time", ayahs: [
             { arabic: "وَالْعَصْرِ", translit: "Wal-'asr", trans: "By the time!" },
             { arabic: "إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", translit: "Inna al-insana lafee khusr", trans: "Surely humanity is in ˹grave˺ loss," },
             { arabic: "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ", translit: "Illatheena amanoo wa 'amiloo as-salihati wa tawasaw bil-haqqi wa tawasaw bis-sabr", trans: "except those who have faith, do good, and urge each other to the truth, and urge each other to perseverance." }
-          ]
-        },
-        { id: 7, name: "Al-Kafirun", nameArabic: "الكافرون", verses: 6, meaning: "The Disbelievers",
-          ayahs: [
+        ]},
+        { id: 7, name: "Al-Kafirun", nameArabic: "الكافرون", verses: 6, meaning: "The Disbelievers", ayahs: [
             { arabic: "قُلْ يَا أَيُّهَا الْكَافِرُونَ", translit: "Qul ya ayyuha al-kafiroon", trans: "Say, ˹O Prophet,˺ “O you disbelievers!”" },
             { arabic: "لَا أَعْبُدُ مَا تَعْبُدُونَ", translit: "La a'budu ma ta'budoon", trans: "I do not worship what you worship," },
             { arabic: "وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ", translit: "Wa la antum 'abidoona ma a'bud", trans: "nor do you worship what I worship." },
             { arabic: "وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ", translit: "Wa la ana 'abidun ma 'abadtum", trans: "I will never worship what you worship," },
             { arabic: "وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ", translit: "Wa la antum 'abidoona ma a'bud", trans: "nor will you ever worship what I worship." },
             { arabic: "لَكُمْ دِينُكُمْ وَلِيَ دِينِ", translit: "Lakum deenukum wa liya deen", trans: "You have your way, and I have my Way.”" }
-          ]
-        },
-        { id: 8, name: "An-Nasr", nameArabic: "النصر", verses: 3, meaning: "Divine Support",
-          ayahs: [
+        ]},
+        { id: 8, name: "An-Nasr", nameArabic: "النصر", verses: 3, meaning: "Divine Support", ayahs: [
             { arabic: "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ", translit: "Itha jaa'a nasrullahi wal-fath", trans: "When Allah’s help comes and the victory ˹over Mecca is achieved˺," },
             { arabic: "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا", translit: "Wa ra'ayta an-nasa yadkhuloona fee deenillahi afwa", trans: "and you ˹O Prophet˺ see people entering Allah’s faith in multitudes," },
             { arabic: "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا", translit: "Fasabbih bihamdi Rabbika wastaghfirhu innahu kana tawwaba", trans: "then glorify the praises of your Lord and seek His forgiveness, for certainly He is ever Accepting of Repentance." }
-          ]
-        },
-        { id: 9, name: "Al-Fil", nameArabic: "الفيل", verses: 5, meaning: "The Elephant",
-          ayahs: [
+        ]},
+        { id: 9, name: "Al-Fil", nameArabic: "الفيل", verses: 5, meaning: "The Elephant", ayahs: [
             { arabic: "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ", translit: "Alam tara kayfa fa'ala Rabbuka bi-ashabil-feel", trans: "Have you not seen ˹O Prophet˺ how your Lord dealt with the Army of the Elephant?" },
             { arabic: "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ", translit: "Alam yaj'al kaydahum fee tadhleel", trans: "Did He not frustrate their scheme?" },
             { arabic: "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ", translit: "Wa arsala 'alayhim tayran ababeel", trans: "For He sent against them flocks of birds," },
             { arabic: "تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ", translit: "Tarmeehim bi-hijaratin min sijjeel", trans: "that pelted them with stones of baked clay," },
             { arabic: "فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ", translit: "Faja'alahum ka'asfin ma'kool", trans: "leaving them like chewed up straw." }
-          ]
-        },
-        { id: 10, name: "Quraysh", nameArabic: "قريش", verses: 4, meaning: "Quraysh",
-          ayahs: [
+        ]},
+        { id: 10, name: "Quraysh", nameArabic: "قريش", verses: 4, meaning: "Quraysh", ayahs: [
             { arabic: "لِإِيلَافِ قُرَيْشٍ", translit: "Li-eelafi Quraysh", trans: "Since the Quraysh are taken under Allah’s protection," },
             { arabic: "إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ", translit: "Eelafihim rihlata ash-shita'i was-sayf", trans: "taken under His protection in winter and summer journeys," },
             { arabic: "فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ", translit: "Fal-ya'budoo Rabba hadhal-bayt", trans: "let them worship the Lord of this ˹Sacred˺ House." },
             { arabic: "الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ", translit: "Allathee at'amahum min joo'in wa amanahum min khawf", trans: "Who has fed them against hunger and made them safe against fear." }
-          ]
-        },
-        { id: 11, name: "Al-Masad", nameArabic: "المسد", verses: 5, meaning: "The Palm Fiber",
-          ayahs: [
+        ]},
+        { id: 11, name: "Al-Masad", nameArabic: "المسد", verses: 5, meaning: "The Palm Fiber", ayahs: [
             { arabic: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ", translit: "Tabbat yada Abi Lahabin wa tabb", trans: "May the hands of Abu Lahab perish, and he himself perish!" },
             { arabic: "مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ", translit: "Ma aghna 'anhu maluhu wa ma kasab", trans: "Neither his wealth nor ˹worldly˺ gains will benefit him." },
             { arabic: "سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ", translit: "Sayasla naran thata lahab", trans: "He will burn in a flaming Fire," },
             { arabic: "وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ", translit: "Wamra'atu hammalata al-hatab", trans: "and ˹so will˺ his wife, the carrier of ˹thorny˺ kindling," },
             { arabic: "فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ", translit: "Fee jeediha hablun min masad", trans: "around her neck will be a rope of palm-fibre." }
-          ]
-        },
-        { id: 12, name: "Al-Ma'un", nameArabic: "الماعون", verses: 7, meaning: "Small Kindnesses",
-          ayahs: [
+        ]},
+        { id: 12, name: "Al-Ma'un", nameArabic: "الماعون", verses: 7, meaning: "Small Kindnesses", ayahs: [
             { arabic: "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ", translit: "Ara'ayta allathee yukadhdhibu bid-deen", trans: "Have you seen the one who denies the ˹final˺ Judgment?" },
             { arabic: "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ", translit: "Fathalika allathee yadu' ul-yateem", trans: "That is the one who repulses the orphan," },
             { arabic: "وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ", translit: "Wa la yahuddu 'ala ta'am il-miskeen", trans: "and does not encourage the feeding of the poor." },
@@ -1888,18 +2128,63 @@
             { arabic: "الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ", translit: "Allatheena hum 'an salatihim sahoon", trans: "yet are unmindful of their prayers;" },
             { arabic: "الَّذِينَ هُمْ يُرَاءُونَ", translit: "Allatheena hum yura'oona", trans: "those who only show off," },
             { arabic: "وَيَمْنَعُونَ الْمَاعُونَ", translit: "Wa yamna'oon al-ma'un", trans: "and refuse to give ˹even the simplest˺ aid." }
-          ]
-        }
+        ]},
+        { id: 13, name: "Al-Humazah", nameArabic: "الهمزة", verses: 9, meaning: "The Slanderer", ayahs: [
+            { arabic: "وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ", translit: "Waylun likulli humazatin lumazah", trans: "Woe to every backbiter, slanderer," },
+            { arabic: "الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ", translit: "Allathee jama'a malan wa 'addadah", trans: "who hoards wealth and ˹constantly˺ counts it," },
+            { arabic: "يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ", translit: "Yahsabu anna malahu akhladah", trans: "thinking their wealth will make them immortal." },
+            { arabic: "كَلَّا ۖ لَيُنبَذَنَّ فِي الْحُطَمَةِ", translit: "Kalla layunbadhanna fil-hutamah", trans: "By no means! They will surely be flung into ˹the Hellfire called˺ the Crusher." },
+            { arabic: "وَمَا أَدْرَاكَ مَا الْحُطَمَةُ", translit: "Wa ma adraka mal-hutamah", trans: "And what will make you realize what the Crusher is?" },
+            { arabic: "نَارُ اللَّهِ الْمُوقَدَةُ", translit: "Narullahil-muqadah", trans: "˹It is˺ Allah’s kindled Fire," },
+            { arabic: "الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ", translit: "Allatee tattali'u 'alal-af'idah", trans: "that rises over the hearts," },
+            { arabic: "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ", translit: "Innaha 'alayhim mu'sadah", trans: "locked with towering columns." }
+        ]},
+        { id: 14, name: "Al-Qariah", nameArabic: "القارعة", verses: 11, meaning: "The Striking Hour", ayahs: [
+            { arabic: "الْقَارِعَةُ", translit: "Al-Qari'ah", trans: "The Striking Hour!" },
+            { arabic: "مَا الْقَارِعَةُ", translit: "Mal-Qari'ah", trans: "What is the Striking Hour?" },
+            { arabic: "وَمَا أَدْرَاكَ مَا الْقَارِعَةُ", translit: "Wa ma adraka mal-Qari'ah", trans: "What will make you realize what the Striking Hour is?" },
+            { arabic: "يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ", translit: "Yawma yakoonu an-nasu kal-farashil-mabthooth", trans: "˹It is˺ a Day when people will be like scattered moths," },
+            { arabic: "وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنفُوشِ", translit: "Wa takoonul-jibalu kal-'ihnil-manfoosh", trans: "and mountains like carded wool." }
+        ]},
+        { id: 15, name: "At-Takathur", nameArabic: "التكاثر", verses: 8, meaning: "Rivalry", ayahs: [
+            { arabic: "أَلْهَاكُمُ التَّكَاثُرُ", translit: "Alhakumut-takathur", trans: "Rivalry for worldly gains distracts you" },
+            { arabic: "حَتَّىٰ زُرْتُمُ الْمَقَابِرَ", translit: "Hatta zurtumul-maqabir", trans: "until you end up in your graves." },
+            { arabic: "كَلَّا سَوْفَ تَعْلَمُونَ", translit: "Kalla sawfa ta'lamoon", trans: "By no means! You will soon know." },
+            { arabic: "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ", translit: "Thumma kalla sawfa ta'lamoon", trans: "Again, by no means! You will soon know." }
+        ]},
+        { id: 16, name: "Az-Zalzalah", nameArabic: "الزلزلة", verses: 8, meaning: "The Earthquake", ayahs: [
+            { arabic: "إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا", translit: "Itha zulzilatil-ardu zilzalaha", trans: "When the earth is shaken violently" },
+            { arabic: "وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا", translit: "Wa akhrajatil-ardu athqalaha", trans: "and the earth brings forth its burdens," },
+            { arabic: "وَقَالَ الْإِنسَانُ مَا لَهَا", translit: "Wa qalal-insanu ma laha", trans: "and man cries out, “What is wrong with it?”" }
+        ]},
+        { id: 17, name: "Al-Bayyinah", nameArabic: "البينة", verses: 8, meaning: "The Clear Proof", ayahs: [
+            { arabic: "لَمْ يَكُنِ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ مُنفَكِّينَ", translit: "Lam yakunillatheena kafaroo min ahil-kitabi wal-mushrikeena munfakkeena", trans: "Those who disbelieve among the People of the Book and the polytheists were not going to desist" }
+        ]},
+        { id: 18, name: "Ash-Shams", nameArabic: "الشمس", verses: 15, meaning: "The Sun", ayahs: [
+            { arabic: "وَالشَّمْسِ وَضُحَاهَا", translit: "Wash-shamsi wa duhaha", trans: "By the sun and its brightness," },
+            { arabic: "وَالْقَمَرِ إِذَا تَلَاهَا", translit: "Wal-qamari itha talaha", trans: "and the moon as it follows it," },
+            { arabic: "وَالنَّهَارِ إِذَا جَلَّاهَا", translit: "Wan-nahari itha jallaha", trans: "and the day as it unveils it," }
+        ]},
+        { id: 19, name: "Al-Lail", nameArabic: "الليل", verses: 21, meaning: "The Night", ayahs: [
+            { arabic: "وَاللَّيْلِ إِذَا يَغْشَىٰ", translit: "Wal-laili itha yaghsha", trans: "By the night when it covers ˹the earth with darkness˺," },
+            { arabic: "وَالنَّهَارِ إِذَا تَجَلَّىٰ", translit: "Wan-nahari itha tajalla", trans: "and the day when it brightens," }
+        ]},
+        { id: 20, name: "Ad-Duha", nameArabic: "الضحى", verses: 11, meaning: "The Morning Hours", ayahs: [
+            { arabic: "وَالضُّحَىٰ", translit: "Wad-duha", trans: "By the ˹early˺ morning brightness," },
+            { arabic: "وَاللَّيْلِ إِذَا سَجَىٰ", translit: "Wal-laili itha saja", trans: "and by the night when it falls still!" },
+            { arabic: "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ", translit: "Ma wadda'aka Rabbuka wa ma qala", trans: "Your Lord ˹O Prophet˺ has neither abandoned nor rejected you." }
+        ]}
     ];
 
     // ==========================================================================
     // AUTH & STORAGE
     // ==========================================================================
-    const STORAGE_KEY_USERS = 'alif_users_db_v2';
-    const STORAGE_KEY_SESSION = 'alif_active_session_v2';
+    const STORAGE_KEY_USERS = 'alif_users_db_v4';
+    const STORAGE_KEY_SESSION = 'alif_active_session_v4';
 
     let currentUser = null;
     let authMode = 'signin';
+    const defaultSettings = { sound: true, arabicAudio: true, vibrate: true };
 
     function getStoredUsers() { return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || '[]'); }
     function saveStoredUsers(users) { localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users)); }
@@ -1934,12 +2219,12 @@
         if (authMode === 'signup') {
             if (users.some(u => u.email === email)) {
                 errorDiv.innerText = "An account with this email already exists.";
-                errorDiv.style.display = 'block';
-                return;
+                errorDiv.style.display = 'block'; return;
             }
             const newUser = {
                 id: 'usr_' + Date.now(), name: name || 'Learner', email: email, password: password,
-                xp: 0, hp: 5, streak: 1, completedLessons: [], lastVisitDate: new Date().toDateString(), achievements: []
+                xp: 0, hp: 5, streak: 1, completedLessons: [], lastVisitDate: new Date().toDateString(),
+                achievements: [], freezes: 1, settings: {...defaultSettings}
             };
             users.push(newUser);
             saveStoredUsers(users);
@@ -1949,8 +2234,7 @@
             const u = users.find(u => u.email === email && u.password === password);
             if (!u) {
                 errorDiv.innerText = "Invalid email or password.";
-                errorDiv.style.display = 'block';
-                return;
+                errorDiv.style.display = 'block'; return;
             }
             updateStreakOnVisit(u);
             saveCurrentSession(u);
@@ -1961,7 +2245,8 @@
     function continueAsGuest() {
         const guest = {
             id: 'guest_' + Date.now(), name: 'Guest Learner', email: 'guest@alif.app',
-            xp: 0, hp: 5, streak: 1, completedLessons: [], lastVisitDate: new Date().toDateString(), achievements: []
+            xp: 0, hp: 5, streak: 1, completedLessons: [], lastVisitDate: new Date().toDateString(),
+            achievements: [], freezes: 1, settings: {...defaultSettings}
         };
         saveCurrentSession(guest);
         enterApp();
@@ -1986,8 +2271,16 @@
         const today = new Date().toDateString();
         const yesterday = new Date(Date.now() - 86400000).toDateString();
         if (user.lastVisitDate === today) return;
-        if (user.lastVisitDate === yesterday) user.streak = (user.streak || 0) + 1;
-        else user.streak = 1;
+        
+        if (user.lastVisitDate === yesterday) {
+            user.streak = (user.streak || 0) + 1;
+        } else {
+            if (user.freezes > 0) {
+                user.freezes--;
+            } else {
+                user.streak = 1;
+            }
+        }
         user.lastVisitDate = today;
         if (user.hp < 5) user.hp = Math.min(5, user.hp + 1);
     }
@@ -2005,6 +2298,14 @@
         document.getElementById('statXp').innerText = currentUser.xp || 0;
         document.getElementById('statStreak').innerText = currentUser.streak || 1;
         document.getElementById('pathProgress').innerText = `${(currentUser.completedLessons || []).length}/${lessonCatalog.length}`;
+        document.getElementById('freezeCount').innerText = currentUser.freezes ?? 0;
+        
+        if (currentUser.settings) {
+            document.getElementById('toggle-sound').classList.toggle('on', currentUser.settings.sound);
+            document.getElementById('toggle-arabicAudio').classList.toggle('on', currentUser.settings.arabicAudio);
+            document.getElementById('toggle-vibrate').classList.toggle('on', currentUser.settings.vibrate);
+        }
+        
         renderMissionPath();
         renderAchievements();
     }
@@ -2019,8 +2320,46 @@
         }
     }
 
+    function toggleSetting(key) {
+        currentUser.settings[key] = !currentUser.settings[key];
+        persistProgress();
+        syncUserStatsToUI();
+        vibrate(10);
+    }
+
+    function exportProgress() {
+        const dataStr = JSON.stringify(currentUser, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `alif_backup_${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function importProgress(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const importedUser = JSON.parse(e.target.result);
+                if (importedUser.id && importedUser.xp !== undefined) {
+                    saveCurrentSession(importedUser);
+                    alert('Progress imported successfully!');
+                } else {
+                    alert('Invalid backup file.');
+                }
+            } catch (err) {
+                alert('Error reading file.');
+            }
+        };
+        reader.readAsText(file);
+    }
+
     // ==========================================================================
-    // SOUND & SPEECH ENGINE
+    // SOUND, SPEECH & HAPTICS ENGINE
     // ==========================================================================
     let audioCtx = null;
     function getAudioCtx() {
@@ -2040,28 +2379,44 @@
             osc.start(); osc.stop(ctx.currentTime + duration);
         } catch(e) {}
     }
-    function playCorrectSound() { playTone(660, 0.12); setTimeout(() => playTone(880, 0.18), 100); }
-    function playWrongSound() { playTone(220, 0.2, 'sawtooth', 0.1); }
-    function playClickSound() { playTone(440, 0.05, 'square', 0.05); }
+    function playCorrectSound() { if (currentUser?.settings?.sound) { playTone(660, 0.12); setTimeout(() => playTone(880, 0.18), 100); } }
+    function playWrongSound() { if (currentUser?.settings?.sound) playTone(220, 0.2, 'sawtooth', 0.1); }
+    function playClickSound() { if (currentUser?.settings?.sound) playTone(440, 0.05, 'square', 0.05); }
     function playCelebrateSound() {
+        if (!currentUser?.settings?.sound) return;
         [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => playTone(f, 0.2, 'sine', 0.12), i * 120));
     }
 
-    // Web Speech API for Arabic Pronunciation
-    function speakArabic(text) {
+    function vibrate(ms) {
+        if (currentUser?.settings?.vibrate && navigator.vibrate) {
+            navigator.vibrate(ms);
+        }
+    }
+
+    function speakArabic(text, repeat = 1) {
+        if (!currentUser?.settings?.arabicAudio) return;
         try {
             window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'ar-SA';
-            utterance.rate = 0.8;
-            window.speechSynthesis.speak(utterance);
+            let count = 0;
+            const speak = () => {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.8;
+                utterance.onend = () => {
+                    count++;
+                    if (count < repeat) speak();
+                };
+                window.speechSynthesis.speak(utterance);
+            };
+            speak();
         } catch(e) { console.error("TTS not supported"); }
     }
 
     // ==========================================================================
     // ROUTING
     // ==========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
+        await initAudioDB();
         setTimeout(() => {
             document.getElementById('screen-loading').classList.add('hidden');
             if (loadActiveSession()) {
@@ -2073,23 +2428,41 @@
             }
         }, 1600);
         renderLearnDecks();
+        renderBuilderPalettes();
     });
 
     function enterApp() {
         document.getElementById('screen-auth').classList.add('hidden');
         document.getElementById('screen-main').classList.remove('hidden');
         syncUserStatsToUI();
-        renderQuranSurahs();
+        renderQuranSurahs(quranSurahs);
     }
 
     function switchTab(tabId, btnElement) {
         playClickSound();
+        vibrate(10);
         document.querySelectorAll('.tab-view').forEach(v => v.style.display = 'none');
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
         document.getElementById(`view-${tabId}`).style.display = 'block';
         btnElement.classList.add('active');
         document.getElementById('flashcardDeckContainer').style.display = 'none';
-        document.getElementById('learnGrid').style.display = 'grid';
+        document.getElementById('learnDecksView').style.display = 'block';
+        document.getElementById('builderContainer').style.display = 'none';
+        // Reset learn toggle to Decks
+        document.querySelectorAll('.learn-toggle-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('.learn-toggle-btn[onclick*="decks"]').classList.add('active');
+    }
+
+    function showLearnView(view, btn) {
+        playClickSound();
+        document.querySelectorAll('.learn-toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('learnDecksView').style.display = 'none';
+        document.getElementById('flashcardDeckContainer').style.display = 'none';
+        document.getElementById('builderContainer').style.display = 'none';
+        if (view === 'decks') document.getElementById('learnDecksView').style.display = 'block';
+        else if (view === 'flashcards') document.getElementById('flashcardDeckContainer').style.display = 'block';
+        else if (view === 'builder') document.getElementById('builderContainer').style.display = 'block';
     }
 
     // ==========================================================================
@@ -2149,7 +2522,7 @@
     }
 
     // ==========================================================================
-    // LEARN SECTION (FLASHCARDS)
+    // LEARN SECTION (FLASHCARDS & BUILDER)
     // ==========================================================================
     let currentFlashcards = [];
     let currentFcIndex = 0;
@@ -2175,16 +2548,10 @@
         else if (id === 'roots') currentFlashcards = rootsData;
 
         currentFcIndex = 0;
-        document.getElementById('learnGrid').style.display = 'none';
-        document.getElementById('flashcardDeckContainer').style.display = 'block';
+        showLearnView('flashcards', document.querySelector('.learn-toggle-btn[onclick*="flashcards"]'));
         document.getElementById('fcType').innerText = id.charAt(0).toUpperCase() + id.slice(1);
         document.getElementById('fcTypeBack').innerText = "Meaning";
         renderFlashcard();
-    }
-
-    function closeFlashcards() {
-        document.getElementById('flashcardDeckContainer').style.display = 'none';
-        document.getElementById('learnGrid').style.display = 'grid';
     }
 
     function renderFlashcard() {
@@ -2201,6 +2568,7 @@
 
     function flipFlashcard() {
         playClickSound();
+        vibrate(15);
         document.getElementById('flashcard').classList.toggle('flipped');
     }
 
@@ -2212,12 +2580,69 @@
         renderFlashcard();
     }
 
+    // BUILDER LOGIC
+    function renderBuilderPalettes() {
+        const letterGrid = document.getElementById('letterGrid');
+        letterGrid.innerHTML = builderLetters.map(l => `<div class="builder-tile" onclick="addToBuilder('${l}')">${l}</div>`).join('');
+        
+        const harakatGrid = document.getElementById('harakatGrid');
+        harakatGrid.innerHTML = builderHarakat.map(h => `<div class="builder-tile vowel" onclick="addToBuilder('${h}')">${h}</div>`).join('');
+    }
+
+    function addToBuilder(char) {
+        playClickSound();
+        vibrate(10);
+        const display = document.getElementById('builderText');
+        display.innerText += char;
+        checkBuilderMeaning();
+    }
+
+    function clearBuilder() {
+        playClickSound();
+        document.getElementById('builderText').innerText = "";
+        document.getElementById('builderMeaning').innerText = "\u00A0";
+    }
+
+    function backspaceBuilder() {
+        playClickSound();
+        const display = document.getElementById('builderText');
+        let text = display.innerText;
+        display.innerText = text.slice(0, -1);
+        checkBuilderMeaning();
+    }
+
+    function checkBuilderMeaning() {
+        const text = document.getElementById('builderText').innerText;
+        const meaningDiv = document.getElementById('builderMeaning');
+        if (builderDictionary[text]) {
+            meaningDiv.innerText = `Meaning: ${builderDictionary[text]}`;
+        } else {
+            meaningDiv.innerText = "\u00A0";
+        }
+    }
+
+    function pronounceBuilder() {
+        playClickSound();
+        const text = document.getElementById('builderText').innerText;
+        if (text) speakArabic(text, 1);
+    }
+
     // ==========================================================================
     // QURAN BROWSER
     // ==========================================================================
-    function renderQuranSurahs() {
-        const list = document.getElementById('surahListContainer');
-        list.innerHTML = quranSurahs.map(s => `
+    function filterSurahs() {
+        const query = document.getElementById('surahSearch').value.toLowerCase();
+        const filtered = quranSurahs.filter(s => 
+            s.name.toLowerCase().includes(query) || 
+            s.nameArabic.includes(query) || 
+            s.meaning.toLowerCase().includes(query)
+        );
+        renderQuranSurahs(filtered);
+    }
+
+    function renderQuranSurahs(list) {
+        const container = document.getElementById('surahListContainer');
+        container.innerHTML = list.map(s => `
             <div class="surah-card" onclick="openSurah(${s.id})">
                 <div class="surah-number">${s.id}</div>
                 <div class="surah-info">
@@ -2229,29 +2654,64 @@
         `).join('');
     }
 
-    function openSurah(id) {
+    async function openSurah(id) {
         playClickSound();
+        vibrate(15);
         const surah = quranSurahs.find(s => s.id === id);
         const detail = document.getElementById('surahDetailContainer');
         const list = document.getElementById('surahListContainer');
         list.style.display = 'none';
+        
+        // Check IndexedDB for audio
+        const audioFile = await getAudioFromDB(id);
+        const audioPlayerHTML = audioFile 
+            ? `<audio controls src="${URL.createObjectURL(audioFile)}" class="surah-player"></audio>`
+            : `<div class="upload-status">No audio uploaded for this Surah.</div>`;
+
         detail.innerHTML = `
             <div style="padding: 16px;">
                 <button class="btn-minimal btn-secondary" style="width: auto; padding: 8px 16px; font-size: 12px; margin-bottom: 12px;" onclick="closeSurah()">← Back to Surahs</button>
-                <div style="text-align:center; margin-bottom: 16px;">
+                <div class="surah-detail-header">
                     <div style="font-family: var(--font-arabic); font-size: 36px; color: var(--text-gold);">${surah.nameArabic}</div>
                     <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Surah ${surah.name} • ${surah.meaning}</div>
+                    ${audioPlayerHTML}
+                    <button class="btn-minimal btn-secondary" style="width: auto; padding: 8px 16px; font-size: 12px; margin-top: 8px;" onclick="document.getElementById('audioInput_${surah.id}').click()">
+                        ${audioFile ? 'Change Audio' : 'Upload Audio'}
+                    </button>
+                    <input type="file" id="audioInput_${surah.id}" accept="audio/*" style="display:none" onchange="handleAudioUpload(event, ${surah.id})">
                 </div>
                 ${surah.ayahs.map((a, i) => `
                     <div class="ayah-detail">
-                        <div class="ayah-arabic">${a.arabic} <button class="speaker-btn" style="width: 32px; height: 32px; vertical-align: middle; margin-left: 8px;" onclick="speakArabic('${a.arabic}')"><svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button></div>
+                        <div class="ayah-arabic">${a.arabic}</div>
                         <div class="ayah-translit">${a.translit}</div>
                         <div class="ayah-translation">"${a.trans}"</div>
-                        <div class="ayah-ref">AYAH ${i + 1}</div>
+                        <div class="ayah-ref">
+                            <span>AYAH ${i + 1}</span>
+                            <div class="ayah-actions">
+                                <button class="speaker-btn" style="width: 32px; height: 32px; margin-top:0;" onclick="speakArabic('${a.arabic}', 1)">
+                                    <svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                </button>
+                                <button class="speaker-btn" style="width: 32px; height: 32px; margin-top:0;" onclick="speakArabic('${a.arabic}', 3)" title="Repeat 3x">
+                                    <svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 `).join('')}
             </div>
         `;
+    }
+
+    async function handleAudioUpload(event, surahId) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const success = await saveAudioToDB(surahId, file);
+        if (success) {
+            alert('Audio saved successfully! It is now available offline.');
+            openSurah(surahId); // Re-render to show player
+        } else {
+            alert('Failed to save audio.');
+        }
     }
 
     function closeSurah() {
@@ -2306,7 +2766,7 @@
         const tutorBubble = document.createElement('div');
         tutorBubble.className = 'chat-bubble tutor';
         if (found) {
-            tutorBubble.innerHTML = `${found.en}<div class="chat-bubble-arabic">${found.arabic}</div><button class="speaker-btn" style="margin-top:8px;" onclick="speakArabic('${found.arabic}')"><svg class="svg-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>`;
+            tutorBubble.innerHTML = `${found.en}<div class="chat-bubble-arabic">${found.arabic}</div><button class="speaker-btn" style="margin-top:8px;" onclick="speakArabic('${found.arabic}', 1)"><svg class="svg-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>`;
         } else {
             tutorBubble.innerHTML = `I'm still learning that topic! Try asking about: greetings, alphabet, harakat, roots, Bismillah, Fatiha, or sun letters.<div class="chat-bubble-arabic">جزاك الله خيرا</div>`;
         }
@@ -2316,7 +2776,7 @@
     }
 
     // ==========================================================================
-    // EXERCISE ENGINE (with randomized options)
+    // EXERCISE ENGINE
     // ==========================================================================
     let currentLessonIndex = 0;
     let selectedOption = null;
@@ -2369,7 +2829,7 @@
         document.getElementById('exerciseTag').innerText = `LESSON ${l.id} • ${l.track.toUpperCase()}`;
         document.getElementById('exerciseArabic').innerHTML = `
             ${l.arabic}
-            <button class="speaker-btn" onclick="speakArabic('${l.arabic}')" style="margin-top:0; width: 32px; height: 32px;">
+            <button class="speaker-btn" onclick="speakArabic('${l.arabic}', 1)" style="margin-top:0; width: 32px; height: 32px;">
                 <svg class="svg-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
             </button>
         `;
@@ -2396,7 +2856,6 @@
                 const card = document.createElement('div');
                 card.className = 'choice-card';
                 
-                // Extract transliteration if exists
                 const textParts = opt.split('(');
                 const mainText = textParts[0].trim();
                 const subText = textParts[1] ? `(${textParts[1]}` : '';
@@ -2411,6 +2870,7 @@
                 card.onclick = () => {
                     if (isEvaluated) return;
                     playClickSound();
+                    vibrate(15);
                     selectedOption = idx;
                     document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
                     card.classList.add('selected');
@@ -2431,7 +2891,7 @@
             voiceBtn.onclick = () => {
                 if (isEvaluated) return;
                 voiceBtn.classList.add('recording');
-                speakArabic(l.arabic);
+                speakArabic(l.arabic, 1);
                 setTimeout(() => {
                     voiceBtn.classList.remove('recording');
                     selectedOption = 0;
@@ -2457,6 +2917,7 @@
                 chip.onclick = () => {
                     if (isEvaluated) return;
                     playClickSound();
+                    vibrate(15);
                     if (chip.parentNode === poolBox) {
                         answerBox.appendChild(chip);
                         selectedChips.push(chipText);
@@ -2505,6 +2966,7 @@
 
             if (isCorrect) {
                 playCorrectSound();
+                vibrate([20, 40, 20]);
                 feedback.innerText = "✨ Excellent! Mission accomplished.";
                 feedback.className = "feedback-banner correct";
                 if (!currentUser.completedLessons.includes(l.id)) {
@@ -2516,6 +2978,7 @@
                 bumpPill('streakPill');
             } else {
                 playWrongSound();
+                vibrate(100);
                 currentUser.hp = Math.max(0, currentUser.hp - 1);
                 feedback.innerText = l.type === "WORD_ORDERING" 
                     ? "❌ Incorrect order. Review and continue."
@@ -2551,6 +3014,7 @@
     // ==========================================================================
     function showCelebration() {
         playCelebrateSound();
+        vibrate([50, 50, 50, 50, 100]);
         document.getElementById('screen-exercise').classList.add('hidden');
         document.getElementById('screen-celebration').classList.remove('hidden');
         document.getElementById('celebXp').innerText = `+${lessonCatalog.length * 25}`;
@@ -2559,7 +3023,7 @@
         
         if (currentUser.completedLessons.length === lessonCatalog.length) {
             document.getElementById('celebrationTitle').innerText = "All Missions Complete! 🎉";
-            document.getElementById('celebrationSub').innerText = "You've mastered all 32 lessons. Continue practicing to strengthen your knowledge.";
+            document.getElementById('celebrationSub').innerText = "You've mastered all 40 lessons. Continue practicing to strengthen your knowledge.";
         } else {
             document.getElementById('celebrationTitle').innerText = "Mission Complete!";
             document.getElementById('celebrationSub').innerText = "You've completed this lesson path. Return to learn more.";
@@ -2594,11 +3058,12 @@
         { id: 'first_step', name: 'First Step', icon: '🌱', check: (u) => u.completedLessons.length >= 1 },
         { id: 'five_lessons', name: 'Quick Learner', icon: '⚡', check: (u) => u.completedLessons.length >= 5 },
         { id: 'ten_lessons', name: 'Dedicated', icon: '🔥', check: (u) => u.completedLessons.length >= 10 },
-        { id: 'all_done', name: 'Master', icon: '🏆', check: (u) => u.completedLessons.length >= 32 },
+        { id: 'twenty_lessons', name: 'Scholar', icon: '📚', check: (u) => u.completedLessons.length >= 20 },
+        { id: 'all_done', name: 'Master', icon: '🏆', check: (u) => u.completedLessons.length >= 40 },
         { id: 'streak_3', name: 'Consistent', icon: '📅', check: (u) => u.streak >= 3 },
         { id: 'streak_7', name: 'Weekly Warrior', icon: '🗓️', check: (u) => u.streak >= 7 },
         { id: 'xp_100', name: 'Centurion', icon: '💯', check: (u) => u.xp >= 100 },
-        { id: 'xp_500', name: 'Scholar', icon: '🎓', check: (u) => u.xp >= 500 }
+        { id: 'xp_500', name: 'Wise', icon: '🎓', check: (u) => u.xp >= 500 }
     ];
 
     function checkAchievements() {
