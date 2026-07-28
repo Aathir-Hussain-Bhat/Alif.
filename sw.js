@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alif-cache-v2';
+const CACHE_NAME = 'alif-cache-v3';
 const urlsToCache = [
     './',
     './index.html'
@@ -15,7 +15,6 @@ self.addEventListener('fetch', event => {
     event.respondWith(
         caches.match(event.request).then(cachedResponse => {
             return cachedResponse || fetch(event.request).then(networkResponse => {
-                // Cache successful cross-origin requests (like fonts)
                 if (networkResponse && networkResponse.status === 200) {
                     const responseToCache = networkResponse.clone();
                     caches.open(CACHE_NAME).then(cache => {
@@ -23,7 +22,17 @@ self.addEventListener('fetch', event => {
                     });
                 }
                 return networkResponse;
-            }).catch(() => caches.match('./index.html')); // Fallback to app shell
+            }).catch(() => caches.match('./index.html'));
+        })
+    );
+});
+
+self.addEventListener('activate', event => {
+    event.waitUntil(
+        caches.keys().then(cacheNames => {
+            return Promise.all(
+                cacheNames.filter(name => name !== CACHE_NAME).map(name => caches.delete(name))
+            );
         })
     );
 });
