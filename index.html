@@ -1506,7 +1506,7 @@
     <div class="screen" id="screen-loading">
         <div class="symbol-alif">أ</div>
         <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin-top: 8px;">ALIF</div>
-        <div class="brand-subtitle">Engine v4.1</div>
+        <div class="brand-subtitle">Engine v4.2</div>
         <div class="loading-bar"></div>
     </div>
 
@@ -2484,7 +2484,9 @@
             // Tajweed Rule: Waqf (Stopping at the end of an Ayah)
             // We strip the final Harakah (vowel/Tanwin) to make the last letter silent (Sukun),
             // and pronounced with the letter before it, just like reading the Quran.
-            let cleanText = text.replace(/[\u064B-\u0652\u0670\u0640]+$/, '');
+            // Regex covers all Arabic diacritics including Tanwin, Shadda, and Superscript Alef.
+            let cleanText = text.trim().replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]+$/, '');
+            cleanText = cleanText.trim();
             
             let count = 0;
             const speak = () => {
