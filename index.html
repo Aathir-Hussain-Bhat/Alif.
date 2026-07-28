@@ -865,6 +865,26 @@
             margin-bottom: 12px;
             direction: rtl;
         }
+        
+        /* Traditional Quranic Ayah Number Circle */
+        .ayah-num-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--surface-card);
+            border: 2px solid var(--gold-sacred);
+            color: var(--gold-sacred);
+            font-size: 13px;
+            font-weight: 800;
+            border-radius: 50%;
+            margin-left: 10px; /* Space between text and circle in RTL */
+            vertical-align: middle;
+            transform: translateY(-6px); /* Align with Arabic text line */
+            box-shadow: inset 0 0 8px rgba(212, 175, 55, 0.2);
+        }
+
         .ayah-translit {
             font-size: 14px;
             color: var(--azure-info);
@@ -1486,7 +1506,7 @@
     <div class="screen" id="screen-loading">
         <div class="symbol-alif">أ</div>
         <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin-top: 8px;">ALIF</div>
-        <div class="brand-subtitle">Engine v4.0</div>
+        <div class="brand-subtitle">Engine v4.1</div>
         <div class="loading-bar"></div>
     </div>
 
@@ -1601,6 +1621,7 @@
                             <button class="fc-nav-btn" id="fcPrev" onclick="navFlashcard(-1)">
                                 <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
                             </button>
+                            <div class="fc-counter" id="fcCounter">1 / 28</div>
                             <button class="fc-nav-btn" id="fcNext" onclick="navFlashcard(1)">
                                 <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
                             </button>
@@ -2044,7 +2065,7 @@
     };
 
     // ==========================================================================
-    // QURAN SURAH DATA (20 Surahs)
+    // QURAN SURAH DATA (20 Surahs - FULLY COMPLETE)
     // ==========================================================================
     const quranSurahs = [
         { id: 1, name: "Al-Fatiha", nameArabic: "الفاتحة", verses: 7, meaning: "The Opening", ayahs: [
@@ -2137,42 +2158,104 @@
             { arabic: "وَمَا أَدْرَاكَ مَا الْحُطَمَةُ", translit: "Wa ma adraka mal-hutamah", trans: "And what will make you realize what the Crusher is?" },
             { arabic: "نَارُ اللَّهِ الْمُوقَدَةُ", translit: "Narullahil-muqadah", trans: "˹It is˺ Allah’s kindled Fire," },
             { arabic: "الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ", translit: "Allatee tattali'u 'alal-af'idah", trans: "that rises over the hearts," },
-            { arabic: "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ", translit: "Innaha 'alayhim mu'sadah", trans: "locked with towering columns." }
+            { arabic: "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ", translit: "Innaha 'alayhim mu'sadah", trans: "locked with towering columns." },
+            { arabic: "فِي عَمَدٍ مُّمَدَّدَةٍ", translit: "Fee 'amadin mumaddadah", trans: "in ˹long˺ columns." }
         ]},
         { id: 14, name: "Al-Qariah", nameArabic: "القارعة", verses: 11, meaning: "The Striking Hour", ayahs: [
             { arabic: "الْقَارِعَةُ", translit: "Al-Qari'ah", trans: "The Striking Hour!" },
             { arabic: "مَا الْقَارِعَةُ", translit: "Mal-Qari'ah", trans: "What is the Striking Hour?" },
             { arabic: "وَمَا أَدْرَاكَ مَا الْقَارِعَةُ", translit: "Wa ma adraka mal-Qari'ah", trans: "What will make you realize what the Striking Hour is?" },
-            { arabic: "يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ", translit: "Yawma yakoonu an-nasu kal-farashil-mabthooth", trans: "˹It is˺ a Day when people will be like scattered moths," },
-            { arabic: "وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنفُوشِ", translit: "Wa takoonul-jibalu kal-'ihnil-manfoosh", trans: "and mountains like carded wool." }
+            { arabic: "يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ", translit: "Yawma yakoonun-nasu kal-farashil-mabthooth", trans: "˹It is˺ a Day when people will be like scattered moths," },
+            { arabic: "وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنفُوشِ", translit: "Wa takoonul-jibalu kal-'ihnil-manfoosh", trans: "and mountains like carded wool." },
+            { arabic: "فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ", translit: "Fa-amma man thaqulat mawazeenuhu", trans: "So as for those whose scale is heavy ˹with good deeds˺," },
+            { arabic: "فَهُوَ فِي عِيشَةٍ رَّاضِيَةٍ", translit: "Fahuwa fee 'ishatin radiyah", trans: "they will be in a pleasant life." },
+            { arabic: "وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ", translit: "Wa amma man khaffat mawazeenuhu", trans: "But as for those whose scale is light," },
+            { arabic: "فَأُمُّهُ هَاوِيَةٌ", translit: "Fa-ummuhu hawiyah", trans: "their home will be the Abyss." },
+            { arabic: "وَمَا أَدْرَاكَ مَا هِيَهْ", translit: "Wa ma adraka ma hiyah", trans: "And what will make you realize what that is?" },
+            { arabic: "نَارٌ حَامِيَةٌ", translit: "Narun hamiyah", trans: "˹It is˺ a scorching Fire." }
         ]},
         { id: 15, name: "At-Takathur", nameArabic: "التكاثر", verses: 8, meaning: "Rivalry", ayahs: [
             { arabic: "أَلْهَاكُمُ التَّكَاثُرُ", translit: "Alhakumut-takathur", trans: "Rivalry for worldly gains distracts you" },
             { arabic: "حَتَّىٰ زُرْتُمُ الْمَقَابِرَ", translit: "Hatta zurtumul-maqabir", trans: "until you end up in your graves." },
             { arabic: "كَلَّا سَوْفَ تَعْلَمُونَ", translit: "Kalla sawfa ta'lamoon", trans: "By no means! You will soon know." },
-            { arabic: "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ", translit: "Thumma kalla sawfa ta'lamoon", trans: "Again, by no means! You will soon know." }
+            { arabic: "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ", translit: "Thumma kalla sawfa ta'lamoon", trans: "Again, by no means! You will soon know." },
+            { arabic: "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ", translit: "Kalla law ta'lamoona 'ilmal-yaqeen", trans: "By no means! If only you knew for certain." },
+            { arabic: "لَتَرَوُنَّ الْجَحِيمَ", translit: "Latarawunnal-jahim", trans: "You will surely see the Hellfire." },
+            { arabic: "ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ", translit: "Thumma latarawunnaha 'ainal-yaqeen", trans: "Then you will surely see it with the ˹eye of˺ certainty." },
+            { arabic: "ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ", translit: "Thumma latus'alunna yawma-ithin 'anin-na'im", trans: "Then on that Day you will definitely be questioned about ˹your worldly˺ pleasures." }
         ]},
         { id: 16, name: "Az-Zalzalah", nameArabic: "الزلزلة", verses: 8, meaning: "The Earthquake", ayahs: [
             { arabic: "إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا", translit: "Itha zulzilatil-ardu zilzalaha", trans: "When the earth is shaken violently" },
             { arabic: "وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا", translit: "Wa akhrajatil-ardu athqalaha", trans: "and the earth brings forth its burdens," },
-            { arabic: "وَقَالَ الْإِنسَانُ مَا لَهَا", translit: "Wa qalal-insanu ma laha", trans: "and man cries out, “What is wrong with it?”" }
+            { arabic: "وَقَالَ الْإِنسَانُ مَا لَهَا", translit: "Wa qalal-insanu ma laha", trans: "and man cries out, “What is wrong with it?”" },
+            { arabic: "يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا", translit: "Yawma-ithin tuhaddithu akhbaraha", trans: "On that Day, it will recount all its news," },
+            { arabic: "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا", translit: "Bi-anna Rabbaka awha laha", trans: "because your Lord will have commanded it ˹to do so˺." },
+            { arabic: "يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِّيُرَوْا أَعْمَالَهُمْ", translit: "Yawma-ithin yasdurun-nasu ashtatan liyuraw a'malahum", trans: "On that Day, people will proceed in separate groups to be shown ˹the record of˺ their deeds." },
+            { arabic: "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ", translit: "Faman ya'mal mithqala tharratin khayran yarahu", trans: "So whoever does an atom’s weight of good will see it." },
+            { arabic: "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ", translit: "Wa man ya'mal mithqala tharratin sharran yarahu", trans: "And whoever does an atom’s weight of evil will see it." }
         ]},
         { id: 17, name: "Al-Bayyinah", nameArabic: "البينة", verses: 8, meaning: "The Clear Proof", ayahs: [
-            { arabic: "لَمْ يَكُنِ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ مُنفَكِّينَ", translit: "Lam yakunillatheena kafaroo min ahil-kitabi wal-mushrikeena munfakkeena", trans: "Those who disbelieve among the People of the Book and the polytheists were not going to desist" }
+            { arabic: "لَمْ يَكُنِ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ الْبَيِّنَةُ", translit: "Lam yakunillatheena kafaroo min ahil-kitabi wal-mushrikeena munfakkeena hatta ta'tiyahumul-bayyinah", trans: "Those who disbelieve among the People of the Book and the polytheists were not going to desist until there came to them a clear proof:" },
+            { arabic: "رَسُولٌ مِّنَ اللَّهِ يَتْلُو صُحُفًا مُّطَهَّرَةً", translit: "Rasoolun minallahi yatloo suhufan mutahharah", trans: "a messenger from Allah, reciting purified scrolls." },
+            { arabic: "فِيهَا كُتُبٌ قَيِّمَةٌ", translit: "Feeha kutubun qayyimah", trans: "containing upright commands." },
+            { arabic: "وَمَا تَفَرَّقَ الَّذِينَ أُوتُوا الْكِتَابَ إِلَّا مِن بَعْدِ مَا جَاءَتْهُمُ الْبَيِّنَةُ", translit: "Wa ma tafarraqallatheena ootool-kitaba illa min ba'di ma ja'athumul-bayyinah", trans: "And those who were given the Book did not split except after clear evidence came to them." },
+            { arabic: "وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ حُنَفَاءَ وَيُقِيمُوا الصَّلَاةَ وَيُؤْتُوا الزَّكَاةَ ۚ وَذَٰلِكَ دِينُ الْقَيِّمَةِ", translit: "Wa ma omiroo illa liya'budoollaha mukhliseena lahud-deena hunafaa'a wa yukeeemus-salata wa yu'tuz-zakah; wa thalika deenul-qayyimah", trans: "They were only commanded to worship Allah ˹alone˺ with sincere devotion to Him in all uprightness, establish prayer, and pay alms-tax. That is the upright religion." },
+            { arabic: "إِنَّ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ فِي نَارِ جَهَنَّمَ خَالِدِينَ فِيهَا ۚ أُولَٰئِكَ هُمْ شَرُّ الْبَرِيَّةِ", translit: "Innallatheena kafaroo min ahil-kitabi wal-mushrikeena fee nari jahannama khalideena feeha; ola-ika hum sharrul-bariyyah", trans: "Surely those who disbelieve among the People of the Book and the polytheists will be in the Fire of Hell, staying there forever. They are the worst of ˹all˺ beings." },
+            { arabic: "إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَٰئِكَ هُمْ خَيْرُ الْبَرِيَّةِ", translit: "Innallatheena amanoo wa 'amilus-salihati ola-ika hum khayrul-bariyyah", trans: "Indeed, those who believe and do good—they are the best of ˹all˺ beings." },
+            { arabic: "جَزَاؤُهُمْ عِندَ رَبِّهِمْ جَنَّاتُ عَدْنٍ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ خَالِدِينَ فِيهَا أَبَدًا ۖ رَّضِيَ اللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ ۚ ذَٰلِكَ لِمَنْ خَشِيَ رَبَّهُ", translit: "Jaza-uhum 'inda Rabbihim jannatu 'adnin tajree min tahtihal-anharu khalideena feeha abada; radiyallahu 'anhum wa radoo 'anh; thalika liman khashiya Rabbah", trans: "Their reward with their Lord will be Gardens of Eternity, under which rivers flow, staying there forever. Allah is pleased with them, and they are pleased with Him. This is ˹only˺ for those in awe of their Lord." }
         ]},
         { id: 18, name: "Ash-Shams", nameArabic: "الشمس", verses: 15, meaning: "The Sun", ayahs: [
             { arabic: "وَالشَّمْسِ وَضُحَاهَا", translit: "Wash-shamsi wa duhaha", trans: "By the sun and its brightness," },
             { arabic: "وَالْقَمَرِ إِذَا تَلَاهَا", translit: "Wal-qamari itha talaha", trans: "and the moon as it follows it," },
-            { arabic: "وَالنَّهَارِ إِذَا جَلَّاهَا", translit: "Wan-nahari itha jallaha", trans: "and the day as it unveils it," }
+            { arabic: "وَالنَّهَارِ إِذَا جَلَّاهَا", translit: "Wan-nahari itha jallaha", trans: "and the day as it unveils it," },
+            { arabic: "وَاللَّيْلِ إِذَا يَغْشَاهَا", translit: "Wal-laili itha yaghshaha", trans: "and the night as it covers it!" },
+            { arabic: "وَالسَّمَاءِ وَمَا بَنَاهَا", translit: "Was-sama'i wa ma banaha", trans: "By the heaven and That Who built it," },
+            { arabic: "وَالْأَرْضِ وَمَا طَحَاهَا", translit: "Wal-ardi wa ma tahaha", trans: "and the earth and That Who spread it!" },
+            { arabic: "وَنَفْسٍ وَمَا سَوَّاهَا", translit: "Wa nafsin wa ma sawwaha", trans: "And by the soul and That Who molded it ˹with sound disposition˺," },
+            { arabic: "فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا", translit: "Fa-alhamaha fujuraha wa taqwaha", trans: "and inspired it ˹to distinguish˺ its wickedness and righteousness." },
+            { arabic: "قَدْ أَفْلَحَ مَن زَكَّاهَا", translit: "Qad aflaha man zakkaha", trans: "Indeed, whoever purifies their soul will succeed," },
+            { arabic: "وَقَدْ خَابَ مَن دَسَّاهَا", translit: "Wa qad khaba man dassaha", trans: "while whoever corrupts it will fail." },
+            { arabic: "كَذَّبَتْ ثَمُودُ بِطَغْوَاهَا", translit: "Kadhdhabat thamoodu bi-taghwaha", trans: "Thamûd denied ˹the truth˺ out of arrogance," },
+            { arabic: "إِذِ انبَعَثَ أَشْقَاهَا", translit: "Ithimba'atha ashqaha", trans: "when the most wicked of them was incited ˹to kill the she-camel˺." },
+            { arabic: "فَقَالَ لَهُمْ رَسُولُ اللَّهِ نَاقَةَ اللَّهِ وَسُقْيَاهَا", translit: "Faqala lahum rasoolullahi naqatallahi wa suqyaha", trans: "But the messenger of Allah warned them, “˹Do not harm˺ Allah’s camel and her ˹right to˺ drink!”" },
+            { arabic: "فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمْدَمَ عَلَيْهِمْ رَبُّهُم بِذَنبِهِمْ فَسَوَّاهَا", translit: "Fakadhdhaboohu fa'aqarooha fadamdama 'alayhim Rabbuhum bi-thanbihim fasawwaha", trans: "Still they denied him, and hamstrung her. So their Lord overwhelmed them with punishment for their crime, and leveled them." },
+            { arabic: "وَلَا يَخَافُ عُقْبَاهَا", translit: "Wa la yakhafu 'uqbaha", trans: "And He is not afraid of the consequences." }
         ]},
         { id: 19, name: "Al-Lail", nameArabic: "الليل", verses: 21, meaning: "The Night", ayahs: [
             { arabic: "وَاللَّيْلِ إِذَا يَغْشَىٰ", translit: "Wal-laili itha yaghsha", trans: "By the night when it covers ˹the earth with darkness˺," },
-            { arabic: "وَالنَّهَارِ إِذَا تَجَلَّىٰ", translit: "Wan-nahari itha tajalla", trans: "and the day when it brightens," }
+            { arabic: "وَالنَّهَارِ إِذَا تَجَلَّىٰ", translit: "Wan-nahari itha tajalla", trans: "and the day when it brightens," },
+            { arabic: "وَمَا خَلَقَ الذَّكَرَ وَالْأُنثَىٰ", translit: "Wa ma khalaqath-thakara wal-untha", trans: "and by That Who created male and female!" },
+            { arabic: "إِنَّ سَعْيَكُمْ لَشَتَّىٰ", translit: "Inna sa'yakum lashatta", trans: "˹Surely˺ your endeavours are diverse." },
+            { arabic: "فَأَمَّا مَن أَعْطَىٰ وَاتَّقَىٰ", translit: "Fa-amma man a'ta wattaqa", trans: "As for those who give and are mindful ˹of Allah˺," },
+            { arabic: "وَصَدَّقَ بِالْحُسْنَىٰ", translit: "Wa saddaqa bil-husna", trans: "and ˹firmly˺ believe in the finest reward," },
+            { arabic: "فَسَنُيَسِّرُهُ لِلْيُسْرَىٰ", translit: "Fasanuyassiruhu lilyusra", trans: "We will facilitate for them the Path of Ease." },
+            { arabic: "وَأَمَّا مَن بَخِلَ وَاسْتَغْنَىٰ", translit: "Wa amma man bakhila wastaghna", trans: "But as for those who are stingy and indifferent ˹to Allah˺," },
+            { arabic: "وَكَذَّبَ بِالْحُسْنَىٰ", translit: "Wa kadhdhaba bil-husna", trans: "and deny the finest reward," },
+            { arabic: "فَسَنُيَسِّرُهُ لِلْعُسْرَىٰ", translit: "Fasanuyassiruhu lil-'usra", trans: "We will facilitate for them the Path of Hardship." },
+            { arabic: "وَمَا يُغْنِي عَنْهُ مَالُهُ إِذَا تَرَدَّىٰ", translit: "Wa ma yughnee 'anhu maluhu itha taradda", trans: "Their wealth will be of no benefit to them when they fall ˹into ruin˺." },
+            { arabic: "إِنَّ عَلَيْنَا لَلْهُدَىٰ", translit: "Inna 'alayna lal-huda", trans: "It is truly upon Us to guide ˹all˺," },
+            { arabic: "وَإِنَّ لَنَا لَلْآخِرَةَ وَالْأُولَىٰ", translit: "Wa inna lana lal-akhirata wal-oola", trans: "and to Us belong ˹the realms of˺ the Hereafter and this world." },
+            { arabic: "فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ", translit: "Fa-andhartukum naran talaththa", trans: "So I warn you ˹O humanity˺ of a blazing Fire," },
+            { arabic: "لَا يَصْلَاهَا إِلَّا الْأَشْقَى", translit: "La ysalaha illal-ashqa", trans: "which none will enter except the most wretched," },
+            { arabic: "الَّذِي كَذَّبَ وَتَوَلَّىٰ", translit: "Allathee kadhdhaba wa tawalla", trans: "who denies ˹the truth˺ and turns away." },
+            { arabic: "وَسَيُجَنَّبُهَا الْأَتْقَى", translit: "Wa sayujannabuhal-atqa", trans: "But the most devout will be spared it—" },
+            { arabic: "الَّذِي يُؤْتِي مَالَهُ يَتَزَكَّىٰ", translit: "Allathee yu'tee malahu yatazakka", trans: "the one who gives their wealth to purify themselves," },
+            { arabic: "وَمَا لِأَحَدٍ عِندَهُ مِن نِّعْمَةٍ تُجْزَىٰ", translit: "Wa ma li-ahadin 'indahu min ni'matin tujza", trans: "and not ˹giving˺ for anyone in return to be rewarded," },
+            { arabic: "إِلَّا ابْتِغَاءَ وَجْهِ رَبِّهِ الْأَعْلَىٰ", translit: "Illab-tighaa'a wajhi Rabbihil-a'la", trans: "only seeking the Face of their Lord, Most High." },
+            { arabic: "وَلَسَوْفَ يَرْضَىٰ", translit: "Wa lasawfa yarda", trans: "And they will soon be satisfied." }
         ]},
         { id: 20, name: "Ad-Duha", nameArabic: "الضحى", verses: 11, meaning: "The Morning Hours", ayahs: [
             { arabic: "وَالضُّحَىٰ", translit: "Wad-duha", trans: "By the ˹early˺ morning brightness," },
             { arabic: "وَاللَّيْلِ إِذَا سَجَىٰ", translit: "Wal-laili itha saja", trans: "and by the night when it falls still!" },
-            { arabic: "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ", translit: "Ma wadda'aka Rabbuka wa ma qala", trans: "Your Lord ˹O Prophet˺ has neither abandoned nor rejected you." }
+            { arabic: "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ", translit: "Ma wadda'aka Rabbuka wa ma qala", trans: "Your Lord ˹O Prophet˺ has neither abandoned nor rejected you." },
+            { arabic: "وَلَلْآخِرَةُ خَيْرٌ لَّكَ مِنَ الْأُولَىٰ", translit: "Wa lal-akhiratu khayrun laka minal-oola", trans: "And the Hereafter is certainly far better for you than this life." },
+            { arabic: "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ", translit: "Wa lasawfa yu'tika Rabbuka fatarda", trans: "And your Lord is going to give you, and you will be satisfied." },
+            { arabic: "أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ", translit: "Alam yajidka yateeman fa-awa", trans: "Did He not find you ˹O Prophet˺ as an orphan, and give you a home?" },
+            { arabic: "وَوَجَدَكَ ضَالًّا فَهَدَىٰ", translit: "Wa wajadaka dallan fahada", trans: "Did He not find you unaware ˹of the Way˺ and guide you?" },
+            { arabic: "وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ", translit: "Wa wajadaka 'a'ilan fa-aghna", trans: "Did He not find you in need and make you self-sufficient?" },
+            { arabic: "فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ", translit: "Fa-ammal-yateema fala taqhar", trans: "So do not oppress the orphan," },
+            { arabic: "وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ", translit: "Wa ammas-sa-ila fala tanhar", trans: "nor repulse the beggar." },
+            { arabic: "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ", translit: "Wa amma bi-ni'mati Rabbika fahaddith", trans: "And proclaim the blessings of your Lord." }
         ]}
     ];
 
@@ -2397,9 +2480,15 @@
         if (!currentUser?.settings?.arabicAudio) return;
         try {
             window.speechSynthesis.cancel();
+            
+            // Tajweed Rule: Waqf (Stopping at the end of an Ayah)
+            // We strip the final Harakah (vowel/Tanwin) to make the last letter silent (Sukun),
+            // and pronounced with the letter before it, just like reading the Quran.
+            let cleanText = text.replace(/[\u064B-\u0652\u0670\u0640]+$/, '');
+            
             let count = 0;
             const speak = () => {
-                const utterance = new SpeechSynthesisUtterance(text);
+                const utterance = new SpeechSynthesisUtterance(cleanText);
                 utterance.lang = 'ar-SA';
                 utterance.rate = 0.8;
                 utterance.onend = () => {
@@ -2461,7 +2550,10 @@
         document.getElementById('flashcardDeckContainer').style.display = 'none';
         document.getElementById('builderContainer').style.display = 'none';
         if (view === 'decks') document.getElementById('learnDecksView').style.display = 'block';
-        else if (view === 'flashcards') document.getElementById('flashcardDeckContainer').style.display = 'block';
+        else if (view === 'flashcards') {
+            document.getElementById('flashcardDeckContainer').style.display = 'block';
+            renderFlashcard(); // Call render to update UI (handles empty state safely)
+        }
         else if (view === 'builder') document.getElementById('builderContainer').style.display = 'block';
     }
 
@@ -2555,8 +2647,26 @@
     }
 
     function renderFlashcard() {
+        const fcArabic = document.getElementById('fcArabic');
+        // Safety check
+        if (!fcArabic) return;
+        
         const card = currentFlashcards[currentFcIndex];
-        document.getElementById('fcArabic').innerText = card.a;
+        
+        // Handle case where no deck is selected yet
+        if (!card) {
+            fcArabic.innerText = "ا";
+            document.getElementById('fcTranslitFront').innerText = "Select a Deck";
+            document.getElementById('fcTranslitBack').innerText = "Select a Deck";
+            document.getElementById('fcMeaning').innerText = "Please select a flashcard deck from the 'Decks' tab.";
+            document.getElementById('fcCounter').innerText = "0 / 0";
+            document.getElementById('flashcard').classList.remove('flipped');
+            document.getElementById('fcPrev').disabled = true;
+            document.getElementById('fcNext').disabled = true;
+            return;
+        }
+
+        fcArabic.innerText = card.a;
         document.getElementById('fcTranslitFront').innerText = card.t;
         document.getElementById('fcTranslitBack').innerText = card.t;
         document.getElementById('fcMeaning').innerText = card.m;
@@ -2574,6 +2684,7 @@
 
     function navFlashcard(dir) {
         playClickSound();
+        if (currentFlashcards.length === 0) return;
         currentFcIndex += dir;
         if (currentFcIndex < 0) currentFcIndex = 0;
         if (currentFcIndex >= currentFlashcards.length) currentFcIndex = currentFlashcards.length - 1;
@@ -2682,16 +2793,16 @@
                 </div>
                 ${surah.ayahs.map((a, i) => `
                     <div class="ayah-detail">
-                        <div class="ayah-arabic">${a.arabic}</div>
+                        <div class="ayah-arabic" data-arabic="${a.arabic}">${a.arabic} <span class="ayah-num-circle">${i + 1}</span></div>
                         <div class="ayah-translit">${a.translit}</div>
                         <div class="ayah-translation">"${a.trans}"</div>
                         <div class="ayah-ref">
                             <span>AYAH ${i + 1}</span>
                             <div class="ayah-actions">
-                                <button class="speaker-btn" style="width: 32px; height: 32px; margin-top:0;" onclick="speakArabic('${a.arabic}', 1)">
+                                <button class="speaker-btn" style="width: 32px; height: 32px; margin-top:0;" onclick="speakArabic(this.closest('.ayah-detail').querySelector('.ayah-arabic').dataset.arabic, 1)">
                                     <svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                                 </button>
-                                <button class="speaker-btn" style="width: 32px; height: 32px; margin-top:0;" onclick="speakArabic('${a.arabic}', 3)" title="Repeat 3x">
+                                <button class="speaker-btn" style="width: 32px; height: 32px; margin-top:0;" onclick="speakArabic(this.closest('.ayah-detail').querySelector('.ayah-arabic').dataset.arabic, 3)" title="Repeat 3x">
                                     <svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
                                 </button>
                             </div>
@@ -3087,4 +3198,4 @@
     }
 </script>
 </body>
-                    </html>
+    </html>
